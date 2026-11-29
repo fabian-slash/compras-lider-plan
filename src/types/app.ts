@@ -39,6 +39,11 @@ export interface MealItem {
   type: MealType;
   caloriesOrTag: string;
   forWho: 'Ambos' | 'Fabián' | 'Liz';
+  lizPortion?: string;
+  fabianPortion?: string;
+  proteinLevel?: string;
+  bellyFriendly?: boolean;
+  usesTodayPantry?: boolean;
   ingredients: string[];
 }
 
@@ -82,6 +87,23 @@ export interface ActiveTripMeta {
   date: string;
 }
 
+export interface PersonNutritionProfile {
+  name: string;
+  currentWeightKg: number;
+  targetWeightKg: number;
+  goal: string;
+  dailyCalories: number;
+  dailyProteinG: number;
+  portionGuide: string;
+}
+
+export interface PantryHighlights {
+  cleanProteins: string[];
+  veggiesAndHealthyFats: string[];
+  moderateCarbs: string[];
+  limitForBellyLoss: string[];
+}
+
 export interface AppState {
   version: number;
   updatedAt?: string;
@@ -89,6 +111,11 @@ export interface AppState {
   defaultStore: string;
   monthlyBudget: number;
   activeTripMeta: ActiveTripMeta;
+  nutritionProfiles?: {
+    liz: PersonNutritionProfile;
+    fabian: PersonNutritionProfile;
+  };
+  pantryHighlights29Nov?: PantryHighlights;
   categories: string[];
   catalog: CatalogProduct[];
   activeCart: CartItem[];
