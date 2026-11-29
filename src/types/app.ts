@@ -124,6 +124,21 @@ export interface PantryHighlights {
   limitForBellyLoss: string[];
 }
 
+export interface ApplianceRecipe {
+  id: string;
+  title: string;
+  appliance: 'licuadora' | 'picadora';
+  category: 'Jugo Funcional' | 'Salsa Fit' | 'Bowl / Picado';
+  targetSlot: MealType;
+  takesLemon: boolean;
+  lemonExplanation: string;
+  miniMachineTip: string;
+  ingredients: string[];
+  steps: string[];
+  lizTip: string;
+  fabianTip: string;
+}
+
 export interface AppState {
   version: number;
   updatedAt?: string;
@@ -137,6 +152,7 @@ export interface AppState {
   };
   pantryHighlights29Nov?: PantryHighlights;
   pantry?: PantryItem[];
+  applianceRecipes?: ApplianceRecipe[];
   categories: string[];
   catalog: CatalogProduct[];
   activeCart: CartItem[];

@@ -30,6 +30,51 @@
   ],
   "catalog": [
     {
+      "id": "cat-jengibre-raiz",
+      "name": "Jengibre fresco",
+      "category": "Verduras",
+      "unit": "unidad",
+      "referencePrice": 890,
+      "lastPrice": 890,
+      "minPrice": 690,
+      "maxPrice": 1190,
+      "timesBought": 0,
+      "lastBoughtDate": null,
+      "isEstimated": true,
+      "isFavorite": true,
+      "notes": "Termogénico y antiinflamatorio para jugos en mini licuadora"
+    },
+    {
+      "id": "cat-manzana-verde",
+      "name": "Manzana verde (bajo índice glucémico)",
+      "category": "Frutas",
+      "unit": "kg",
+      "referencePrice": 1990,
+      "lastPrice": 1990,
+      "minPrice": 1790,
+      "maxPrice": 2290,
+      "timesBought": 0,
+      "lastBoughtDate": null,
+      "isEstimated": true,
+      "isFavorite": true,
+      "notes": "Fruta baja en azúcar ideal para tutti frutti fit y jugos verdes"
+    },
+    {
+      "id": "cat-acelga-fresca",
+      "name": "Acelga fresca (atado/bolsa)",
+      "category": "Verduras",
+      "unit": "atado",
+      "referencePrice": 1190,
+      "lastPrice": 1190,
+      "minPrice": 990,
+      "maxPrice": 1390,
+      "timesBought": 0,
+      "lastBoughtDate": null,
+      "isEstimated": true,
+      "isFavorite": true,
+      "notes": "Ideal para jugos verdes con betarraga y salteados"
+    },
+    {
       "id": "cat-2911-sopa-fideo-instantaneo-carne",
       "name": "Sopa/Fideo instantáneo carne",
       "receiptCode": "FIDEO INS BOL CARN",
@@ -7351,6 +7396,21 @@
       "note": "Fibra saciante y desinflamatoria para cenas"
     },
     {
+      "id": "restock-acelga",
+      "productId": "cat-acelga-fresca",
+      "name": "Acelga fresca (atado/bolsa)",
+      "category": "Verduras",
+      "unit": "atado",
+      "plannedQty": 1,
+      "inHomeQty": 0,
+      "referencePrice": 1190,
+      "actualPrice": null,
+      "checked": false,
+      "savePriceToCatalog": true,
+      "isEstimated": true,
+      "note": "Para tus jugos de betarraga + espinaca + acelga en mini licuadora"
+    },
+    {
       "id": "restock-3",
       "productId": null,
       "name": "Espinaca baby",
@@ -7517,6 +7577,79 @@
     }
   ],
   "meals": [
+    {
+      "id": "m-cen-arroz-brocoli",
+      "name": "'Arroz' de Brócoli en Picadora salteado con Pollo o Salmón al limón",
+      "type": "Cena",
+      "proteinFamily": "pollo",
+      "caloriesOrTag": "🔪 Picadora · 85% menos calorías que el arroz",
+      "forWho": "Ambos",
+      "lizPortion": "120g pechuga + plato lleno de 'arroz' de brócoli salteado al limón",
+      "fabianPortion": "200g pechuga + 'arroz' de brócoli + 1/4 palta Hass",
+      "proteinLevel": "30g Liz / 48g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Brócoli",
+        "Pechuga de pollo deshuesada",
+        "Limón sutil malla",
+        "Aceite de oliva"
+      ]
+    },
+    {
+      "id": "m-alm-salsa-casera",
+      "name": "Tártaro magro en Salsa de Tomate Casera (Mini Licuadora) + ensalada",
+      "type": "Almuerzo",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥤 Mini Licuadora · Salsa real cero azúcar",
+      "forWho": "Ambos",
+      "lizPortion": "130g tártaro en salsa de tomate natural licuada + verduras verdes",
+      "fabianPortion": "220g tártaro en salsa de tomate casera + 1 taza arroz grado 1",
+      "proteinLevel": "32g Liz / 54g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Carne tártaro magro (res)",
+        "Tomate granel / malla",
+        "Cebolla malla",
+        "Aceite de oliva"
+      ]
+    },
+    {
+      "id": "m-mer-tutti-frutti",
+      "name": "Tutti Frutti Fit en Picadora (Durazno + Arándanos + Limón) con Yogurt Griego",
+      "type": "Merienda",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "🔪 Picadora · Fresco sin azúcar añadida",
+      "forWho": "Ambos",
+      "lizPortion": "1 taza chica fruta picada al limón + 1 yogurt griego encima",
+      "fabianPortion": "1 taza mediana fruta picada + 2 yogures griegos (o vaso Leche Protein)",
+      "proteinLevel": "12g Liz / 24g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Durazno fresco",
+        "Arándanos frescos pote",
+        "Limón sutil malla",
+        "Yogurt griego"
+      ]
+    },
+    {
+      "id": "m-des-jugo-verde",
+      "name": "Jugo Rojo-Verde (Betarraga, Espinaca, Acelga y Limón) + Huevos duros",
+      "type": "Desayuno",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "🥤 Mini Licuadora · Hierro + Abdomen plano",
+      "forWho": "Ambos",
+      "lizPortion": "1 vaso jugo (1/3 betarraga + espinaca/acelga + limón, sin colar) + 2 huevos duros",
+      "fabianPortion": "1 vaso jugo completo + 3 huevos duros + 1 rebanada Pan Artesano",
+      "proteinLevel": "15g Liz / 28g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Betarraga cocida",
+        "Espinaca baby",
+        "Acelga fresca (atado/bolsa)",
+        "Limón sutil malla",
+        "Huevos bandeja grande"
+      ]
+    },
     {
       "id": "m-des-1",
       "name": "Omelette proteico con jamón de pierna, palta Hass y tomate",
@@ -10615,7 +10748,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T19:28:00.295Z",
+  "updatedAt": "2026-11-29T19:57:50.574Z",
   "nutritionProfiles": {
     "liz": {
       "name": "Liz",
@@ -10851,6 +10984,233 @@
       "category": "Verduras",
       "proteinFamily": "vegetal",
       "inStock": true
+    },
+    {
+      "id": "pan-limon",
+      "name": "Limón sutil malla",
+      "shortName": "Limón sutil",
+      "category": "Frutas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-acelga",
+      "name": "Acelga fresca (atado/bolsa)",
+      "shortName": "Acelga",
+      "category": "Verduras",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    }
+  ],
+  "applianceRecipes": [
+    {
+      "id": "app-jugo-betarraga",
+      "title": "Jugo Rojo-Verde Oxigenante (Betarraga + Espinaca + Acelga)",
+      "appliance": "licuadora",
+      "category": "Jugo Funcional",
+      "targetSlot": "Desayuno",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA LIMÓN (1 limón sutil exprimido al final): La vitamina C multiplica x3 la absorción del hierro de la espinaca y acelga, frena el pico de azúcar de la betarraga (clave para bajar panza) y corta el sabor terroso sin usar azúcar.",
+      "miniMachineTip": "En licuadora pequeña: pon PRIMERO 150 ml de agua fría + jugo de limón abajo, luego las hojas (espinaca y acelga trozadas sin tallo grueso) y arriba 1/2 betarraga cocida en cubitos chicos + 2 hielos. NO lo cueles: tómalo con su fibra.",
+      "ingredients": [
+        "Betarraga cocida",
+        "Espinaca baby",
+        "Acelga fresca (atado/bolsa)",
+        "Limón sutil malla"
+      ],
+      "steps": [
+        "Vierte 150 ml de agua fría y el jugo de 1 limón sutil al fondo del vaso pequeño.",
+        "Agrega 1 puñado de espinaca baby y 2 hojas de acelga (solo la parte verde tierna, sin el tallo blanco duro).",
+        "Suma 1/2 betarraga cocida cortada en cubitos pequeños y licúa 30–40 seg.",
+        "Acompáñalo siempre con proteína (ej. 2 huevos duros) para que sea un desayuno completo."
+      ],
+      "lizTip": "1 vaso (250 ml) con 1/3 de betarraga y más hojas verdes → desinflama abdomen y da energía limpia (~55 kcal).",
+      "fabianTip": "1 vaso antes de entrenar (los nitratos naturales de la betarraga mejoran la oxigenación y bombeo muscular)."
+    },
+    {
+      "id": "app-jugo-verde-panza",
+      "title": "Shot / Jugo Verde Abdomen Plano (Espinaca + Pepino + Acelga + Limón)",
+      "appliance": "licuadora",
+      "category": "Jugo Funcional",
+      "targetSlot": "Merienda",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA LIMÓN (1 a 1.5 limones sutiles): Potencia el efecto diurético natural del pepino y las hojas verdes para eliminar retención de líquido abdominal.",
+      "miniMachineTip": "Pela parcialmente el pepino y córtalo en rodajas finas; al soltar mucha agua, la mini licuadora tritura las hojas de acelga y espinaca sin esfuerzo.",
+      "ingredients": [
+        "Pepino ensalada",
+        "Espinaca baby",
+        "Acelga fresca (atado/bolsa)",
+        "Limón sutil malla",
+        "Bolsa de hielo 1 kg"
+      ],
+      "steps": [
+        "Pon 100 ml de agua fría + jugo de 1 limón sutil.",
+        "Agrega 1/2 pepino en rodajas, 1 puñado de espinaca y 1 hoja de acelga tierna.",
+        "Añade 2 cubos de hielo y licúa hasta que quede bien espumoso."
+      ],
+      "lizTip": "Ideal en ayunas junto al desayuno proteico o a media tarde cuando da hambre falsa (~25 kcal, cero azúcar).",
+      "fabianTip": "Excelente en la tarde-noche para sumar micronutrientes y fibra sin sumar calorías."
+    },
+    {
+      "id": "app-salsa-tomate-casera",
+      "title": "Salsa de Tomate Casera Fit (Cero Azúcar ni Químicos)",
+      "appliance": "licuadora",
+      "category": "Salsa Fit",
+      "targetSlot": "Almuerzo",
+      "takesLemon": false,
+      "lemonExplanation": "🚫 NO LLEVA LIMÓN: El tomate ya tiene acidez natural. En vez de limón o azúcar, el secreto para quitar la acidez sin calorías es cocer bien la cebolla con un chorrito de aceite de oliva y orégano/albahaca.",
+      "miniMachineTip": "Como la licuadora es pequeña, corta 3 tomates maduros en cuartos y licúalos en 2 tandas cortas de 15 seg (sin agregar agua, el tomate suelta su propio jugo). ¡No licúes hirviendo en vaso cerrado!",
+      "ingredients": [
+        "Tomate granel / malla",
+        "Cebolla malla",
+        "Aceite de oliva"
+      ],
+      "steps": [
+        "Lava y corta 3–4 tomates maduros en trozos (con cáscara: ahí está el licopeno antioxidante) y licúalos en frío.",
+        "En un sartén dora 1/4 de cebolla picada fina con 1 cdta de aceite de oliva y ajo.",
+        "Vierte el tomate licuado, sal, orégano o albahaca y reduce 10–12 min a fuego bajo.",
+        "¡Lista para usar sobre el Tártaro magro, Pollo o huevos pochados ahorrando $3.500 frente a salsas envasadas!"
+      ],
+      "lizTip": "Úsala sobre tiras de pechuga, tártaro o 'arroz' de brócoli en vez de pastas nocturnas.",
+      "fabianTip": "Baña 220g de tártaro magro + tu porción medida de arroz o rigatoni post-entreno."
+    },
+    {
+      "id": "app-salsa-mayopalta",
+      "title": "Lactonesa / Salsa Cremosa Verde de Palta, Yogurt Griego y Limón",
+      "appliance": "licuadora",
+      "category": "Salsa Fit",
+      "targetSlot": "Cena",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA LIMÓN (1/2 limón sutil): Evita que la palta se ponga negra en el refrigerador y le da el toque exacto de mayonesa casera con 75% menos grasa que la mayo comercial.",
+      "miniMachineTip": "Pon el yogurt griego y el jugo de limón abajo cerca de las cuchillas, y encima la palta y hojitas de espinaca/cilantro.",
+      "ingredients": [
+        "Yogurt griego",
+        "Palta Hass",
+        "Limón sutil malla",
+        "Espinaca baby"
+      ],
+      "steps": [
+        "Coloca 1 yogurt griego natural + jugo de 1/2 limón sutil + pizca de sal.",
+        "Agrega 1/2 palta Hass y unas hojitas de espinaca o cilantro.",
+        "Licúa 20 segundos hasta lograr textura de crema suave para aliñar atún, pollo o palmitos."
+      ],
+      "lizTip": "1 a 2 cucharadas transforman cualquier ensalada seca en un plato gourmet sin salirte del déficit.",
+      "fabianTip": "Úsala para mezclar tus 2 latas de atún al agua (reemplaza 100% la mayonesa que inflama la panza)."
+    },
+    {
+      "id": "app-batido-proteico-berries",
+      "title": "Batido Cremoso Antioxidante Post-Entreno / Desayuno",
+      "appliance": "licuadora",
+      "category": "Jugo Funcional",
+      "targetSlot": "Merienda",
+      "takesLemon": false,
+      "lemonExplanation": "🚫 NO LLEVA LIMÓN (porque lleva base láctea y se cortaría). Si lo haces solo con agua + arándanos sin leche, ahí sí queda rico con medio limón.",
+      "miniMachineTip": "Primero el líquido (Leche Protein o agua + Yogurt Griego), luego arándanos y máximo 2–3 hielos chicos.",
+      "ingredients": [
+        "Leche Protein Chocolate 1L",
+        "Yogurt griego",
+        "Arándanos frescos pote",
+        "Bolsa de hielo 1 kg"
+      ],
+      "steps": [
+        "Vierte 200 ml de Leche Protein (o leche de almendras para Liz) + 1/2 yogurt griego.",
+        "Añade 1 puñado de arándanos frescos y 2 hielos.",
+        "Licúa 25 seg: queda espeso tipo milkshake sin azúcar."
+      ],
+      "lizTip": "Hazlo con agua fría/leche de almendras + 1 yogurt griego + arándanos (~130 kcal y quita toda ansiedad de dulce).",
+      "fabianTip": "Hazlo con 250 ml Leche Protein Chocolate + 1 yogurt griego + arándanos (~30g de proteína directa al músculo)."
+    },
+    {
+      "id": "app-tutti-frutti-fit",
+      "title": "Tutti Frutti Fit Anti-Panza (Picado Grueso con Limón + Base Proteica)",
+      "appliance": "picadora",
+      "category": "Bowl / Picado",
+      "targetSlot": "Merienda",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA GOTITAS DE LIMÓN SUTIL: Evita que el durazno/manzana se oxide, resalta el dulzor natural sin echar azúcar y baja la respuesta de insulina. ¡Nunca le agregues azúcar ni jugo en caja!",
+      "miniMachineTip": "Usa toques cortos ('pulsos' de 1–2 segundos, solo 2 o 3 veces) en la picadora con el durazno firme/manzana para que quede en cubitos ricos y NO se vuelva puré. Los arándanos agrégalos enteros al final sin picar.",
+      "ingredients": [
+        "Durazno fresco",
+        "Arándanos frescos pote",
+        "Limón sutil malla",
+        "Yogurt griego"
+      ],
+      "steps": [
+        "Corta 1 durazno firme (y opcional 1/2 manzana verde) en trozos medianos y dales 2–3 pulsos cortos de 1 seg en la picadora.",
+        "Pasa a un bowl, suma 1 puñado de arándanos enteros y exprime unas gotitas de limón sutil.",
+        "Truco nutricional clave: nunca comas fruta sola en grande; ponle encima Yogurt Griego para frenar la absorción del azúcar y proteger músculo."
+      ],
+      "lizTip": "1 taza chica de tutti frutti + 1 yogurt griego encima como desayuno o colación de media tarde (nunca de cena nocturna).",
+      "fabianTip": "1 taza mediana + 2 yogures griegos (o chorrito de Leche Protein) ideal antes o después de entrenar."
+    },
+    {
+      "id": "app-arroz-brocoli-picadora",
+      "title": "'Arroz' Falso de Brócoli en 5 Segundos (Truco Estrella Cenas)",
+      "appliance": "picadora",
+      "category": "Bowl / Picado",
+      "targetSlot": "Cena",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 TOQUE DE LIMÓN AL SERVIR: Un chorrito de limón sutil y aceite de oliva al final le quita el olor fuerte al brócoli y queda delicioso.",
+      "miniMachineTip": "Pon arbolitos de brócoli CRUDO y seco en la picadora (sin tallo grueso) y pulsa 4–5 segundos hasta que parezca cuscús o granos de arroz.",
+      "ingredients": [
+        "Brócoli",
+        "Aceite de oliva",
+        "Limón sutil malla"
+      ],
+      "steps": [
+        "Pica los floretes de brócoli crudo 5 segundos en la máquina picadora hasta tamaño grano de arroz.",
+        "Saltea 3 minutos en sartén caliente con gotitas de aceite de oliva, sal y ajo (que quede al dente, no recocido).",
+        "Sírvelo como cama debajo del Salmón, Pollo o Tártaro: ¡llena todo el plato con 35 kcal en vez de 220 kcal del arroz normal!"
+      ],
+      "lizTip": "Tu mejor aliado para bajar de 56 a 50–52 kg comiendo platos grandes y calientes en la noche sin carbohidratos.",
+      "fabianTip": "En la cena reemplaza el arroz blanco por este 'arroz' de brócoli + 200g de carne/pollo y verás bajar la cintura rápido."
+    },
+    {
+      "id": "app-pebre-picadora",
+      "title": "Pebre / Pico de Gallo Fresco en Picadora (Sabor Cero Calorías)",
+      "appliance": "picadora",
+      "category": "Salsa Fit",
+      "targetSlot": "Almuerzo",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA ABUNDANTE LIMÓN SUTIL: Es el aliño principal junto con sal y unas gotas de aceite de oliva.",
+      "miniMachineTip": "Primero dale 2 pulsos a la cebolla sola (la pasas por agua tibia si la quieres suave) y luego suma el tomate sin semillas con 2 pulsos cortitos de 1 seg.",
+      "ingredients": [
+        "Tomate granel / malla",
+        "Cebolla malla",
+        "Limón sutil malla",
+        "Aceite de oliva"
+      ],
+      "steps": [
+        "Pica 1/4 de cebolla en la máquina con 2 pulsos cortos.",
+        "Agrega 2 tomates firmes en cuartos y pulsa 2 veces (1 seg cada una) para corte cuadrito rústico.",
+        "Aliña con jugo de 1 limón sutil, sal y 1 cdta de aceite de oliva. Dura 3 días en frasco y levanta cualquier pechuga, lomo o atún."
+      ],
+      "lizTip": "Ponle 3 cucharadas generosas a tu pechuga o pescado a la plancha: da jugosidad total con ~15 kcal.",
+      "fabianTip": "Úsalo encima del Lomo vetado, Tártaro o huevos revueltos en vez de ketchup o salsas compradas con azúcar."
+    },
+    {
+      "id": "app-tartar-atun-palmito",
+      "title": "Ceviche / Tártaro Rápido de Atún, Palmitos y Palta en Picadora",
+      "appliance": "picadora",
+      "category": "Bowl / Picado",
+      "targetSlot": "Cena",
+      "takesLemon": true,
+      "lemonExplanation": "🍋 SÍ LLEVA LIMÓN SUTIL (1 a 2 limones): Marina el atún con los palmitos y la cebolla morada/blanca tipo ceviche fresco.",
+      "miniMachineTip": "Pica en la máquina los palmitos + un trocito de cebolla + tomate firme con 2 pulsos; luego mezcla en bowl con el atún escurrido y la palta en cubos.",
+      "ingredients": [
+        "Atún lomito en agua",
+        "Palmitos en agua 400g",
+        "Palta Hass",
+        "Limón sutil malla",
+        "Cebolla malla"
+      ],
+      "steps": [
+        "Pon en la picadora 3–4 palmitos y 1 trocito pequeño de cebolla: 2 pulsos cortos.",
+        "Pasa a un bowl, suma el atún al agua bien escurrido, cubitos de palta Hass y jugo de limón sutil recién exprimido.",
+        "Cena fresca, altísima en proteína y lista en 4 minutos."
+      ],
+      "lizTip": "1 lata de atún + abundante palmito picado + 1/4 palta al limón (cena perfecta < 320 kcal).",
+      "fabianTip": "2 latas de atún + palmitos + 1/3 palta: 50g de proteína limpia sin encender la cocina."
     }
   ]
 }

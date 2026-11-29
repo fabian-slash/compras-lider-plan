@@ -32,6 +32,7 @@ import {
   ProteinFamily,
 } from '@/types/app';
 import { formatCLP, normalizeText } from '@/lib/format';
+import ApplianceStation from '@/components/ApplianceStation';
 
 interface Props {
   state: AppState;
@@ -1154,6 +1155,34 @@ export default function MealPlannerView({ state, onUpdateState, onSwitchTab }: P
           </div>
         )}
       </div>
+
+      {/* 2B. MINI BLENDER & CHOPPER STATION */}
+      <ApplianceStation
+        state={state}
+        onUpdateState={onUpdateState}
+        onStartDragRecipe={(title, targetSlot) =>
+          setDragPayload({ kind: 'library', mealName: title, mealType: targetSlot })
+        }
+        onEndDragRecipe={() => {
+          setDragPayload(null);
+          setDragOverTarget(null);
+        }}
+        onAssignToDay={(title, targetSlot, dayIdx) => {
+          const sk: SlotKey =
+            targetSlot === 'Desayuno'
+              ? 'desayuno'
+              : targetSlot === 'Merienda'
+              ? 'merienda'
+              : targetSlot === 'Almuerzo'
+              ? 'almuerzo'
+              : 'cena';
+          updateDaySlot(dayIdx, sk, title);
+          setSyncSuccessBanner(
+            `📌 Asignado "${title}" a ${state.weeklyPlan[dayIdx].day} (${targetSlot}).`
+          );
+        }}
+        onNotify={(msg) => setSyncSuccessBanner(msg)}
+      />
 
       {/* 3. DRAGGABLE HEALTHY OPTIONS TRAY ("Arrastra cualquier opción a un día") */}
       <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-3.5">
