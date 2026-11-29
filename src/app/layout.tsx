@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -12,10 +12,22 @@ const fraunces = Fraunces({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#263D36",
+};
+
 export const metadata: Metadata = {
   title: "Líder & Plan Sano · Fabián y Liz",
   description:
     "Compras inteligentes en Líder Express, calculadora en vivo de precios reales, catálogo por categorías y planificador de comidas saludables.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Plan Sano",
+  },
 };
 
 export default function RootLayout({

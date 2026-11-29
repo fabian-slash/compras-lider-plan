@@ -17,6 +17,7 @@ export interface PantryItem {
   category: string;
   proteinFamily?: ProteinFamily;
   inStock: boolean;
+  qtyLabel?: string;
 }
 
 export interface CatalogProduct {
@@ -153,6 +154,8 @@ export interface AppState {
   pantryHighlights29Nov?: PantryHighlights;
   pantry?: PantryItem[];
   applianceRecipes?: ApplianceRecipe[];
+  personalChecks?: Record<string, boolean>;
+  waterGlasses?: Record<string, number>;
   categories: string[];
   catalog: CatalogProduct[];
   activeCart: CartItem[];

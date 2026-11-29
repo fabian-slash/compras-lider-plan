@@ -9,12 +9,14 @@ import {
   CloudCheck,
   RefreshCw,
   AlertCircle,
+  Maximize2,
 } from 'lucide-react';
 import { AppState } from '@/types/app';
 import ShoppingCalculatorView from '@/components/ShoppingCalculatorView';
 import MealPlannerView from '@/components/MealPlannerView';
 import CatalogView from '@/components/CatalogView';
 import DashboardHistoryView from '@/components/DashboardHistoryView';
+import PersonalFocusModal, { PersonKey } from '@/components/PersonalFocusModal';
 import { formatCLP } from '@/lib/format';
 
 type TabKey = 'super' | 'comidas' | 'catalogo' | 'dashboard';
@@ -28,13 +30,13 @@ const LOCAL_BACKUP_KEY = 'lider_plan_hogar_backup_v1';
 
 export default function AppClient({ initialState, initialStorageMode }: Props) {
   const [state, setState] = useState<AppState>(initialState);
-  const [activeTab, setActiveTab] = useState<TabKey>('super');
+  const [activeTab, setActiveTab] = useState<TabKey>('comidas');
+  const [focusPerson, setFocusPerson] = useState<PersonKey | null>(null);
   const [syncStatus, setSyncStatus] = useState<'saved' | 'saving' | 'error'>('saved');
   const [storageMode, setStorageMode] = useState(initialStorageMode);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isFirstRender = useRef(true);
 
-  // Hydrate newer local backup only if initialState had no cloud timestamp yet
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
@@ -106,17 +108,17 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
 
   const navItems: { id: TabKey; label: string; shortLabel: string; icon: React.ReactNode; badge?: string }[] = [
     {
+      id: 'comidas',
+      label: 'Plan Saludable',
+      shortLabel: 'Comidas',
+      icon: <Utensils className="w-4 h-4" />,
+    },
+    {
       id: 'super',
       label: 'Súper & Calculadora',
       shortLabel: 'Súper',
       icon: <ShoppingCart className="w-4 h-4" />,
       badge: `${inCartCount}/${totalItems}`,
-    },
-    {
-      id: 'comidas',
-      label: 'Plan Saludable',
-      shortLabel: 'Comidas',
-      icon: <Utensils className="w-4 h-4" />,
     },
     {
       id: 'catalogo',
@@ -135,20 +137,43 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
 
   return (
     <div className="min-h-screen bg-[#F7F3EB] text-[#1F2D28] flex flex-col lg:flex-row">
-      {/* Desktop Left Sidebar (Inspired by Study/Notion Setup & Financial Control 1.0) */}
+      {/* Desktop Left Sidebar */}
       <aside className="hidden lg:flex lg:w-68 xl:w-72 shrink-0 bg-[#263D36] text-[#F5F1E8] flex-col justify-between p-5 sticky top-0 h-screen">
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Brand */}
           <div className="border-b border-white/15 pb-4">
             <div className="text-[11px] uppercase tracking-widest text-[#E5B96E] font-bold">
               Hogar {state.householdName}
             </div>
             <div className="font-serif text-2xl font-bold tracking-tight text-white mt-0.5">
-              Líder & Plan Sano
+              Líder &amp; Plan Sano
             </div>
             <p className="text-xs text-[#BDD2C9] mt-1">
               Compras inteligentes, precios reales y alimentación saludable
             </p>
+          </div>
+
+          {/* Quick Big-View Launchers on Web Sidebar */}
+          <div className="space-y-1.5">
+            <div className="text-[10px] uppercase tracking-wider text-[#BDD2C9] font-bold px-1">
+              Ver Plan Individual en Grande
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setFocusPerson('liz')}
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#FDF4F6] text-[#5D3340] hover:bg-white font-bold text-xs shadow-xs cursor-pointer"
+              >
+                🌸 Lo de Liz
+              </button>
+              <button
+                type="button"
+                onClick={() => setFocusPerson('fabian')}
+                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#E5B96E] text-[#1F2D28] hover:bg-[#efd098] font-bold text-xs shadow-xs cursor-pointer"
+              >
+                💪 Lo Mío
+              </button>
+            </div>
           </div>
 
           {/* Navigation */}
@@ -225,24 +250,45 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
         </div>
       </aside>
 
-      {/* Mobile Top Header */}
-      <header className="lg:hidden sticky top-0 z-30 bg-[#263D36] text-white px-4 py-3 flex items-center justify-between shadow-sm">
-        <div>
-          <div className="font-serif text-lg font-bold leading-tight">Líder & Plan Sano</div>
-          <div className="text-[11px] text-[#BDD2C9]">{state.householdName} · Precios & Comidas</div>
+      {/* Mobile Top Header (Safe-area aware for iOS & Android + 1-Tap Liz / Fabián Big Buttons) */}
+      <header className="lg:hidden sticky top-0 z-30 bg-[#263D36] text-white px-3.5 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between gap-2 shadow-sm">
+        <div className="min-w-0">
+          <div className="font-serif text-base sm:text-lg font-bold leading-tight truncate">
+            Líder &amp; Plan Sano
+          </div>
+          <div className="text-[10px] text-[#BDD2C9] flex items-center gap-1">
+            {syncStatus === 'saving' ? (
+              <>
+                <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#E5B96E]" />
+                <span>Guardando...</span>
+              </>
+            ) : (
+              <>
+                <CloudCheck className="w-3 h-3 text-emerald-300" />
+                <span>Sincronizado</span>
+              </>
+            )}
+          </div>
         </div>
-        <div className="text-xs px-2.5 py-1 rounded-full bg-white/12 flex items-center gap-1.5">
-          {syncStatus === 'saving' ? (
-            <>
-              <RefreshCw className="w-3 h-3 animate-spin text-[#E5B96E]" />
-              <span>Guardando</span>
-            </>
-          ) : (
-            <>
-              <CloudCheck className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Sincronizado</span>
-            </>
-          )}
+
+        {/* Quick 1-Tap Personal Big View Buttons on Mobile (Android & iOS) */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setFocusPerson('liz')}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FDF4F6] text-[#5D3340] text-xs font-extrabold shadow-xs cursor-pointer"
+          >
+            <Maximize2 className="w-3 h-3" />
+            🌸 Liz
+          </button>
+          <button
+            type="button"
+            onClick={() => setFocusPerson('fabian')}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#E5B96E] text-[#1F2D28] text-xs font-extrabold shadow-xs cursor-pointer"
+          >
+            <Maximize2 className="w-3 h-3" />
+            💪 Mío
+          </button>
         </div>
       </header>
 
@@ -260,6 +306,7 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
             state={state}
             onUpdateState={handleUpdateState}
             onSwitchTab={setActiveTab}
+            onOpenFocusPerson={(who) => setFocusPerson(who)}
           />
         )}
         {activeTab === 'catalogo' && (
@@ -270,8 +317,8 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
         )}
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFCF7] border-t border-[#DDD4C3] grid grid-cols-4 px-1 py-1.5 shadow-lg">
+      {/* Mobile Bottom Navigation Bar (iOS Home-Indicator Safe Area aware) */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFCF7] border-t border-[#DDD4C3] grid grid-cols-4 px-1 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] shadow-lg">
         {navItems.map((item) => {
           const active = activeTab === item.id;
           return (
@@ -289,6 +336,17 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
           );
         })}
       </nav>
+
+      {/* Full-Screen Big View Modal for Liz or Fabián (Web, Android, iOS) */}
+      {focusPerson && (
+        <PersonalFocusModal
+          person={focusPerson}
+          state={state}
+          onClose={() => setFocusPerson(null)}
+          onSwitchPerson={(who) => setFocusPerson(who)}
+          onUpdateState={handleUpdateState}
+        />
+      )}
     </div>
   );
 }

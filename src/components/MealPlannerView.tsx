@@ -38,6 +38,7 @@ interface Props {
   state: AppState;
   onUpdateState: (updater: (prev: AppState) => AppState) => void;
   onSwitchTab: (tab: 'super' | 'comidas' | 'catalogo' | 'dashboard') => void;
+  onOpenFocusPerson?: (who: 'liz' | 'fabian') => void;
 }
 
 type SlotKey = 'desayuno' | 'merienda' | 'almuerzo' | 'cena';
@@ -100,7 +101,12 @@ type DragPayload =
   | { kind: 'slot'; fromDayIdx: number; fromSlot: SlotKey; mealName: string }
   | { kind: 'library'; mealName: string; mealType: MealType };
 
-export default function MealPlannerView({ state, onUpdateState, onSwitchTab }: Props) {
+export default function MealPlannerView({
+  state,
+  onUpdateState,
+  onSwitchTab,
+  onOpenFocusPerson,
+}: Props) {
   const [showNewMealForm, setShowNewMealForm] = useState(false);
   const [newPantryInput, setNewPantryInput] = useState('');
   const [syncSuccessBanner, setSyncSuccessBanner] = useState<string | null>(null);
@@ -808,6 +814,45 @@ export default function MealPlannerView({ state, onUpdateState, onSwitchTab }: P
           </div>
         </div>
 
+        {/* TWO BIG HERO FOCUS BUTTONS (Web, Android & iOS) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => onOpenFocusPerson?.('liz')}
+            className="w-full min-h-[58px] rounded-2xl bg-[#5D3340] hover:bg-[#4B2833] text-white px-5 py-3.5 shadow-sm flex items-center justify-between gap-3 transition cursor-pointer"
+          >
+            <div className="text-left">
+              <div className="text-[11px] uppercase tracking-wider text-rose-200 font-bold">
+                Pantalla Grande Individual
+              </div>
+              <div className="font-serif text-lg sm:text-xl font-bold">
+                🌸 Ver en Grande: Lo de Liz
+              </div>
+            </div>
+            <span className="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold shrink-0">
+              Abrir →
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenFocusPerson?.('fabian')}
+            className="w-full min-h-[58px] rounded-2xl bg-[#223B34] hover:bg-[#192D27] text-white px-5 py-3.5 shadow-sm flex items-center justify-between gap-3 transition cursor-pointer"
+          >
+            <div className="text-left">
+              <div className="text-[11px] uppercase tracking-wider text-[#E5B96E] font-bold">
+                Pantalla Grande Individual
+              </div>
+              <div className="font-serif text-lg sm:text-xl font-bold">
+                💪 Ver en Grande: Lo Mío (Fabián)
+              </div>
+            </div>
+            <span className="px-3 py-1.5 rounded-xl bg-[#E5B96E] text-[#1F2D28] text-xs font-bold shrink-0">
+              Abrir →
+            </span>
+          </button>
+        </div>
+
         {/* Compact Dual Goal Strip */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div className="rounded-xl bg-[#FAF5F0] border border-[#E6D6C8] p-3.5 flex flex-wrap items-center justify-between gap-2">
@@ -1131,6 +1176,11 @@ export default function MealPlannerView({ state, onUpdateState, onSwitchTab }: P
                 <Ban className="w-3.5 h-3.5 text-rose-600 shrink-0" />
               )}
               <span>{item.shortName}</span>
+              {item.inStock && item.qtyLabel && (
+                <span className="px-1.5 py-0.2 rounded bg-[#2C463F]/12 text-[10px] font-extrabold text-[#1D4636]">
+                  {item.qtyLabel}
+                </span>
+              )}
               {!item.inStock && (
                 <span className="no-underline inline-block ml-0.5 px-1.5 py-0.2 rounded bg-rose-200/80 text-[10px] font-bold text-rose-900">
                   YA NO HAY

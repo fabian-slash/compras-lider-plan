@@ -30,6 +30,21 @@
   ],
   "catalog": [
     {
+      "id": "cat-cerezas-frescas",
+      "name": "Cerezas frescas",
+      "category": "Frutas",
+      "unit": "bolsa 250g",
+      "referencePrice": 1990,
+      "lastPrice": 1990,
+      "minPrice": 1490,
+      "maxPrice": 2490,
+      "timesBought": 1,
+      "lastBoughtDate": "2026-11-29",
+      "isEstimated": true,
+      "isFavorite": true,
+      "notes": "Antioxidante natural y antiinflamatorio muscular"
+    },
+    {
       "id": "cat-jengibre-raiz",
       "name": "Jengibre fresco",
       "category": "Verduras",
@@ -7386,14 +7401,14 @@
       "name": "Corazones de alcachofa",
       "category": "Ensaladas",
       "unit": "unidad",
-      "plannedQty": 4,
-      "inHomeQty": 0,
+      "plannedQty": 3,
+      "inHomeQty": 3,
       "referencePrice": 2990,
       "actualPrice": null,
       "checked": false,
       "savePriceToCatalog": true,
       "isEstimated": false,
-      "note": "Fibra saciante y desinflamatoria para cenas"
+      "note": "Ya tienen 3 latas en casa (Comprar: 0 por ahora)"
     },
     {
       "id": "restock-acelga",
@@ -7577,6 +7592,59 @@
     }
   ],
   "meals": [
+    {
+      "id": "m-alm-tallarines-tartaro",
+      "name": "Tallarines al dente con salsa boloñesa fit de Carne Tártara magra",
+      "type": "Almuerzo",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Tártara · Almuerzo de mañana · Alto en proteína magra",
+      "forWho": "Ambos",
+      "lizPortion": "140g carne tártara magra en salsa de tomate natural + 1/2 taza de tallarines al dente (medidos) + corazones de alcachofa o ensalada de entrada (comer la fibra primero baja el pico de insulina)",
+      "fabianPortion": "230g carne tártara extra magra en salsa de tomate natural/albahaca + 1 a 1.25 tazas de tallarines al dente + ensalada al limón (~58g proteína limpia para ganar músculo)",
+      "proteinLevel": "34g Liz / 58g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Carne tártaro magro (res)",
+        "Tallarín N°8 / Fideo tallarín",
+        "Salsa de tomate natural albahaca (Barilla)",
+        "Corazones de alcachofa"
+      ]
+    },
+    {
+      "id": "m-mer-cerezas-yogurt",
+      "name": "Bowl fresco de Yogurt Griego con Cerezas naturales (250g en casa)",
+      "type": "Merienda",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "🍒 Cerezas + Proteína · Recuperación y antioxidantes",
+      "forWho": "Ambos",
+      "lizPortion": "1 yogurt griego + 8 a 10 cerezas frescas (porción exacta baja en calorías ~135 kcal)",
+      "fabianPortion": "1 yogurt griego + 250ml Leche Protein (o 2 yogures) + 12 a 15 cerezas frescas (las cerezas ayudan a recuperar músculo)",
+      "proteinLevel": "12g Liz / 26g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Yogurt griego",
+        "Cerezas frescas",
+        "Leche Protein Chocolate 1L"
+      ]
+    },
+    {
+      "id": "m-cen-atun-alcachofas",
+      "name": "Ensalada proteica de Atún Líder al limón con Corazones de Alcachofa y Palta",
+      "type": "Cena",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "🥫 Atún + Alcachofas · Desinflamación total (< 20:00)",
+      "forWho": "Ambos",
+      "lizPortion": "1 latita de atún Líder al agua + 1/2 lata corazones de alcachofa + tomate al limón (cero carbos en la noche)",
+      "fabianPortion": "2 latitas de atún Líder al agua + 1/2 lata corazones de alcachofa + 1/3 palta Hass + huevos duros",
+      "proteinLevel": "28g Liz / 52g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Atún lomito en agua",
+        "Corazones de alcachofa",
+        "Palta Hass",
+        "Limón sutil malla"
+      ]
+    },
     {
       "id": "m-cen-arroz-brocoli",
       "name": "'Arroz' de Brócoli en Picadora salteado con Pollo o Salmón al limón",
@@ -8201,11 +8269,11 @@
     {
       "day": "Lunes",
       "desayuno": "Omelette proteico con jamón de pierna, palta Hass y tomate",
-      "merienda": "Yogurt Griego con arándanos (Liz) · Leche Protein 300ml (Fabián)",
-      "almuerzo": "Pechuga de pollo grillada al limón + arroz medido + ensalada tomate-palta",
-      "cena": "Atún al agua al limón con betarraga, palta y huevos duros",
+      "merienda": "Bowl fresco de Yogurt Griego con Cerezas naturales (250g en casa)",
+      "almuerzo": "Tallarines al dente con salsa boloñesa fit de Carne Tártara magra",
+      "cena": "Ensalada proteica de Atún Líder al limón con Corazones de Alcachofa y Palta",
       "completed": false,
-      "notes": "Almuerzo Pollo · Cena Atún (< 20:00)"
+      "notes": "Mañana Lunes: Almuerzo Tallarines c/ Tártara · Cena Atún + Alcachofas"
     },
     {
       "day": "Martes",
@@ -10748,7 +10816,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T19:57:50.574Z",
+  "updatedAt": "2026-11-29T20:04:26.086Z",
   "nutritionProfiles": {
     "liz": {
       "name": "Liz",
@@ -10802,6 +10870,24 @@
   },
   "pantry": [
     {
+      "id": "pan-tallarines",
+      "name": "Tallarín N°8 / Fideo tallarín",
+      "shortName": "Tallarines / Pastas",
+      "category": "Abarrotes y Despensa",
+      "proteinFamily": "vegetal",
+      "inStock": true,
+      "qtyLabel": "En despensa"
+    },
+    {
+      "id": "pan-cerezas",
+      "name": "Cerezas frescas",
+      "shortName": "Cerezas",
+      "category": "Frutas",
+      "proteinFamily": "vegetal",
+      "inStock": true,
+      "qtyLabel": "250 g"
+    },
+    {
       "id": "pan-pollo",
       "name": "Pechuga de pollo deshuesada",
       "shortName": "Pollo (Pechuga)",
@@ -10844,10 +10930,11 @@
     {
       "id": "pan-atun",
       "name": "Atún lomito en agua",
-      "shortName": "Atún al agua",
+      "shortName": "Atún Líder",
       "category": "Pescados y Mariscos",
       "proteinFamily": "atun",
-      "inStock": true
+      "inStock": true,
+      "qtyLabel": "6 latitas"
     },
     {
       "id": "pan-jamon",
@@ -10972,10 +11059,11 @@
     {
       "id": "pan-alcachofa",
       "name": "Corazones de alcachofa",
-      "shortName": "Alcachofas",
+      "shortName": "Corazones alcachofa",
       "category": "Ensaladas",
       "proteinFamily": "vegetal",
-      "inStock": true
+      "inStock": true,
+      "qtyLabel": "3 latas"
     },
     {
       "id": "pan-brocoli",
@@ -11122,15 +11210,16 @@
     },
     {
       "id": "app-tutti-frutti-fit",
-      "title": "Tutti Frutti Fit Anti-Panza (Picado Grueso con Limón + Base Proteica)",
+      "title": "Tutti Frutti Fit Anti-Panza (Durazno, Cerezas y Arándanos al Limón)",
       "appliance": "picadora",
       "category": "Bowl / Picado",
       "targetSlot": "Merienda",
       "takesLemon": true,
       "lemonExplanation": "🍋 SÍ LLEVA GOTITAS DE LIMÓN SUTIL: Evita que el durazno/manzana se oxide, resalta el dulzor natural sin echar azúcar y baja la respuesta de insulina. ¡Nunca le agregues azúcar ni jugo en caja!",
-      "miniMachineTip": "Usa toques cortos ('pulsos' de 1–2 segundos, solo 2 o 3 veces) en la picadora con el durazno firme/manzana para que quede en cubitos ricos y NO se vuelva puré. Los arándanos agrégalos enteros al final sin picar.",
+      "miniMachineTip": "Sácale el carozo (hueso) a 6–8 cerezas antes de meterlas con el durazno firme y dale solo 2 pulsos cortos de 1 seg en la picadora para que queden en trocitos ricos y no puré.",
       "ingredients": [
         "Durazno fresco",
+        "Cerezas frescas",
         "Arándanos frescos pote",
         "Limón sutil malla",
         "Yogurt griego"
