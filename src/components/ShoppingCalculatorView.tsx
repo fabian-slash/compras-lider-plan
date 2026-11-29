@@ -390,8 +390,18 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
             .map((i) => ({ ...i, actualPrice: null }))
         : [];
 
+      const nextPantry = (prev.pantry || []).map((p) => {
+        const wasBought = boughtItems.some(
+          (bi) =>
+            normalizeText(bi.name).includes(normalizeText(p.shortName)) ||
+            normalizeText(p.name).includes(normalizeText(bi.name))
+        );
+        return wasBought ? { ...p, inStock: true } : p;
+      });
+
       return {
         ...prev,
+        pantry: nextPantry,
         catalog: nextCatalog,
         activeCart: remainingCart,
         purchaseHistory: [newRecord, ...prev.purchaseHistory],

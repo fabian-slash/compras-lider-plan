@@ -7518,34 +7518,34 @@
   ],
   "meals": [
     {
-      "id": "m-des-opt1",
-      "name": "Omelette proteico con jamón de pierna, palta Hass y tomate cocktail",
+      "id": "m-des-1",
+      "name": "Omelette proteico con jamón de pierna, palta Hass y tomate",
       "type": "Desayuno",
+      "proteinFamily": "huevo",
       "caloriesOrTag": "Saciedad total · Cero pico de insulina",
       "forWho": "Ambos",
-      "lizPortion": "2 huevos + 1 lámina jamón + 1/4 palta + tomates cocktail (sin pan o 1/2 rebanada)",
-      "fabianPortion": "3 huevos + 2 láminas jamón + 1/3 palta + 1 rebanada Pan Artesano tostado",
-      "proteinLevel": "Alta (24g Liz / 36g Fabián)",
+      "lizPortion": "2 huevos + 1 lámina jamón + 1/4 palta + tomate (sin pan)",
+      "fabianPortion": "3 huevos + 2 láminas jamón + 1/3 palta + 1 rebanada Pan Artesano",
+      "proteinLevel": "24g Liz / 36g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Huevos bandeja grande",
         "Jamón de pierna laminado",
         "Palta Hass",
-        "Tomate cocktail"
+        "Tomate granel / malla"
       ]
     },
     {
-      "id": "m-des-opt2",
+      "id": "m-des-2",
       "name": "Bowl de Yogurt Griego con arándanos frescos + huevos duros",
       "type": "Desayuno",
+      "proteinFamily": "lacteo",
       "caloriesOrTag": "Antioxidante · Abdomen plano",
       "forWho": "Ambos",
-      "lizPortion": "1 yogurt griego + puñado de arándanos + 1 huevo duro + té masala o café sin azúcar",
-      "fabianPortion": "2 yogures griegos (o 1 vaso Leche Protein) + arándanos + 2 huevos duros",
-      "proteinLevel": "Alta (20g Liz / 35g Fabián)",
+      "lizPortion": "1 yogurt griego + arándanos + 1 huevo duro + café/té sin azúcar",
+      "fabianPortion": "2 yogures griegos + arándanos + 2 huevos duros",
+      "proteinLevel": "20g Liz / 35g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Yogurt griego",
         "Arándanos frescos pote",
@@ -7553,323 +7553,580 @@
       ]
     },
     {
-      "id": "m-des-opt3",
-      "name": "Huevos revueltos con espinaca baby y lámina de queso + café",
+      "id": "m-des-3",
+      "name": "Huevos revueltos cremosos con espinaca baby y queso mantecoso",
       "type": "Desayuno",
-      "caloriesOrTag": "Keto-friendly · Quema grasa matutina",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "Keto-friendly · Quema-grasa matutina",
       "forWho": "Ambos",
-      "lizPortion": "2 huevos con espinaca + 1/2 lámina queso mantecoso + café negro o con leche almendras",
+      "lizPortion": "2 huevos con espinaca + 1/2 lámina queso + café sin azúcar",
       "fabianPortion": "3 huevos con espinaca + 1 lámina queso + 1 tostada Artesano",
-      "proteinLevel": "Alta (21g Liz / 32g Fabián)",
+      "proteinLevel": "21g Liz / 33g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Huevos bandeja grande",
         "Espinaca baby",
-        "Queso laminado mantecoso",
-        "Café de grano / molido Selección"
+        "Queso laminado mantecoso"
       ]
     },
     {
-      "id": "m-des-opt4",
-      "name": "Tostada proteica de palta Hass, huevo duro y tomate al limón",
+      "id": "m-des-4",
+      "name": "Tostada Artesano con palta Hass, huevo pochado/duro y semillas/limón",
       "type": "Desayuno",
-      "caloriesOrTag": "Energía limpia y fibra",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "Energía limpia pre-actividad",
       "forWho": "Ambos",
-      "lizPortion": "1 rebanada Pan Artesano + 1/4 palta + 2 claras y 1 yema + tomate",
-      "fabianPortion": "2 rebanadas Pan Artesano + 1/3 palta + 3 huevos duros + vaso Leche Protein",
-      "proteinLevel": "Alta (19g Liz / 40g Fabián)",
+      "lizPortion": "1 rebanada Pan Artesano + 1/4 palta + 2 huevos (o 1 huevo + claras)",
+      "fabianPortion": "2 rebanadas Pan Artesano + 1/3 palta + 3 huevos + vaso Leche Protein",
+      "proteinLevel": "19g Liz / 42g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Pan de molde Ideal Artesano",
         "Palta Hass",
-        "Huevos bandeja grande",
-        "Tomate granel / malla"
-      ]
-    },
-    {
-      "id": "m-mer-opt1",
-      "name": "Arándanos frescos + Yogurt Griego (Liz) / Leche Protein 250ml (Fabián)",
-      "type": "Merienda",
-      "caloriesOrTag": "Control de ansiedad · Post-entreno",
-      "forWho": "Ambos",
-      "lizPortion": "1 yogurt griego + 1/2 taza arándanos + Té Chai Masala caliente",
-      "fabianPortion": "300 ml Leche Protein Chocolate + puñado de arándanos o 1 barra proteína",
-      "proteinLevel": "Media-Alta (12g Liz / 24g Fabián)",
-      "bellyFriendly": true,
-      "usesTodayPantry": true,
-      "ingredients": [
-        "Yogurt griego",
-        "Arándanos frescos pote",
-        "Leche Protein Chocolate 1L",
-        "Té Chai Masala (caja)"
-      ]
-    },
-    {
-      "id": "m-mer-opt2",
-      "name": "Rollitos de jamón de pierna con palmitos y aceitunas verdes",
-      "type": "Merienda",
-      "caloriesOrTag": "Cero carbohidratos · Súper saciante",
-      "forWho": "Ambos",
-      "lizPortion": "2 rollitos de jamón con palmito + 5 aceitunas sevillanas",
-      "fabianPortion": "3 rollitos de jamón con palmito + 1 huevo duro + 6 aceitunas",
-      "proteinLevel": "Media (14g Liz / 24g Fabián)",
-      "bellyFriendly": true,
-      "usesTodayPantry": true,
-      "ingredients": [
-        "Jamón de pierna laminado",
-        "Palmitos en agua 400g",
-        "Aceitunas sevillanas verdes"
-      ]
-    },
-    {
-      "id": "m-mer-opt3",
-      "name": "Durazno fresco en gajos + infusión Chai Masala / Huevos duros",
-      "type": "Merienda",
-      "caloriesOrTag": "Ligera y digestiva",
-      "forWho": "Ambos",
-      "lizPortion": "1 durazno mediano + Té Masala sin azúcar",
-      "fabianPortion": "1 durazno + 2 huevos duros para sostener síntesis muscular",
-      "proteinLevel": "Ligera/Alta (2g Liz / 15g Fabián)",
-      "bellyFriendly": true,
-      "usesTodayPantry": true,
-      "ingredients": [
-        "Durazno fresco",
-        "Té Chai Masala (caja)",
         "Huevos bandeja grande"
       ]
     },
     {
-      "id": "m-alm-opt1",
-      "name": "Pechuga de pollo a la plancha al limón + arroz medido + ensalada tomate y palta",
-      "type": "Almuerzo",
-      "caloriesOrTag": "Estrella Recomposición · Proteína pura",
+      "id": "m-des-5",
+      "name": "Rollitos tibios de jamón de pierna y queso fundido + durazno picado",
+      "type": "Desayuno",
+      "proteinFamily": "jamon_pavo",
+      "caloriesOrTag": "Rápido en 3 min · Sin huevo",
       "forWho": "Ambos",
-      "lizPortion": "140g pechuga + 1/3 taza arroz cocido + abundante tomate y 1/4 palta al limón",
-      "fabianPortion": "220g pechuga + 1 taza arroz cocido + ensalada grande con aceite de oliva",
-      "proteinLevel": "Muy Alta (36g Liz / 55g Fabián)",
+      "lizPortion": "2 láminas jamón con 1/2 lámina queso + medio durazno fresco + té/café",
+      "fabianPortion": "3 láminas jamón con 1 lámina queso + 250ml Leche Protein + durazno",
+      "proteinLevel": "18g Liz / 38g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
+      "ingredients": [
+        "Jamón de pierna laminado",
+        "Queso laminado mantecoso",
+        "Durazno fresco"
+      ]
+    },
+    {
+      "id": "m-des-6",
+      "name": "Tostada o plato mediterráneo de Atún al agua con palta y tomate",
+      "type": "Desayuno",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "Altísima proteína · Cero hambre hasta almuerzo",
+      "forWho": "Ambos",
+      "lizPortion": "1/2 lata atún al agua mezclada con 1/4 palta y tomate sobre hojas o 1 tostada",
+      "fabianPortion": "1 lata entera atún al agua + 1/3 palta + 2 tostadas Artesano",
+      "proteinLevel": "20g Liz / 34g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Atún lomito en agua",
+        "Palta Hass",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-des-7",
+      "name": "Batido / Bowl Proteico Chocolate con Yogurt Griego y arándanos",
+      "type": "Desayuno",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "Dulce saludable sin azúcar · Post-cardio",
+      "forWho": "Ambos",
+      "lizPortion": "1 yogurt griego batido con chorrito Leche Protein + arándanos frescos",
+      "fabianPortion": "300ml Leche Protein Chocolate + 1 yogurt griego + arándanos + 1 tostada",
+      "proteinLevel": "18g Liz / 36g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Leche Protein Chocolate 1L",
+        "Yogurt griego",
+        "Arándanos frescos pote"
+      ]
+    },
+    {
+      "id": "m-des-8",
+      "name": "Huevos duros + corazones de alcachofa aliñados al limón y oliva",
+      "type": "Desayuno",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "Clásico desinflamatorio de ustedes",
+      "forWho": "Ambos",
+      "lizPortion": "2 huevos duros + corazones de alcachofa al limón + té masala",
+      "fabianPortion": "3 huevos duros + alcachofas + 1 lámina queso mantecoso + café",
+      "proteinLevel": "16g Liz / 27g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Huevos bandeja grande",
+        "Corazones de alcachofa"
+      ]
+    },
+    {
+      "id": "m-mer-1",
+      "name": "Yogurt Griego con arándanos (Liz) · Leche Protein 300ml (Fabián)",
+      "type": "Merienda",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "Quita ansiedad dulce · Protege músculo",
+      "forWho": "Ambos",
+      "lizPortion": "1 yogurt griego + puñado arándanos + Té Chai Masala",
+      "fabianPortion": "300ml Leche Protein Chocolate + puñado arándanos",
+      "proteinLevel": "12g Liz / 24g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Yogurt griego",
+        "Arándanos frescos pote",
+        "Leche Protein Chocolate 1L"
+      ]
+    },
+    {
+      "id": "m-mer-2",
+      "name": "Rollitos de jamón de pierna rellenos con palmitos al limón",
+      "type": "Merienda",
+      "proteinFamily": "jamon_pavo",
+      "caloriesOrTag": "Cero carbohidratos · Muy bajo en calorías",
+      "forWho": "Ambos",
+      "lizPortion": "2 rollitos de jamón con palmito",
+      "fabianPortion": "4 rollitos de jamón con palmito",
+      "proteinLevel": "12g Liz / 24g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Jamón de pierna laminado",
+        "Palmitos en agua 400g"
+      ]
+    },
+    {
+      "id": "m-mer-3",
+      "name": "Huevos duros snack con tomatitos y pizca de sal/orégano",
+      "type": "Merienda",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "Colación proteica pura",
+      "forWho": "Ambos",
+      "lizPortion": "1 a 2 huevos duros + tomates cocktail",
+      "fabianPortion": "2 a 3 huevos duros + 1/2 lámina queso",
+      "proteinLevel": "12g Liz / 22g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Huevos bandeja grande",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-mer-4",
+      "name": "Durazno fresco en gajos + Té Chai Masala / Yogurt Griego",
+      "type": "Merienda",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "Digestivo e hidratante",
+      "forWho": "Ambos",
+      "lizPortion": "1 durazno fresco + infusión Chai Masala caliente",
+      "fabianPortion": "1 durazno + 1 yogurt griego o vaso Leche Protein",
+      "proteinLevel": "2g Liz / 18g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Durazno fresco",
+        "Yogurt griego"
+      ]
+    },
+    {
+      "id": "m-mer-5",
+      "name": "Mini dip de Atún al agua con limón y bastones de pepino/palmito",
+      "type": "Merienda",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "Definición extrema · Alta saciedad",
+      "forWho": "Ambos",
+      "lizPortion": "1/2 lata atún al agua con limón + palmitos",
+      "fabianPortion": "1 lata atún al agua + palmitos + 1/4 palta",
+      "proteinLevel": "14g Liz / 28g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Atún lomito en agua",
+        "Palmitos en agua 400g"
+      ]
+    },
+    {
+      "id": "m-mer-6",
+      "name": "Porción controlada de Palta Hass con queso en cubitos y aceitunas",
+      "type": "Merienda",
+      "proteinFamily": "lacteo",
+      "caloriesOrTag": "Keto saciante · Grasas buenas",
+      "forWho": "Ambos",
+      "lizPortion": "1/4 palta + 1/2 lámina queso en tiritas",
+      "fabianPortion": "1/2 palta + 1 lámina queso + 1 huevo duro",
+      "proteinLevel": "8g Liz / 19g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Palta Hass",
+        "Queso laminado mantecoso"
+      ]
+    },
+    {
+      "id": "m-alm-1",
+      "name": "Pechuga de pollo grillada al limón + arroz medido + ensalada tomate-palta",
+      "type": "Almuerzo",
+      "proteinFamily": "pollo",
+      "caloriesOrTag": "🍗 Pollo · Estrella Recomposición",
+      "forWho": "Ambos",
+      "lizPortion": "140g pechuga + 1/3 taza arroz + abundante tomate y 1/4 palta",
+      "fabianPortion": "220g pechuga + 1 taza arroz cocido + ensalada grande al oliva",
+      "proteinLevel": "36g Liz / 55g Fabián",
+      "bellyFriendly": true,
       "ingredients": [
         "Pechuga de pollo deshuesada",
         "Arroz grado 1",
         "Tomate granel / malla",
-        "Palta Hass",
-        "Limón sutil malla"
+        "Palta Hass"
       ]
     },
     {
-      "id": "m-alm-opt2",
-      "name": "Tártaro de res salteado con cebolla, salsa albahaca y primavera de verduras",
+      "id": "m-alm-2",
+      "name": "Pollo salteado oriental con verduras primavera y brócoli",
       "type": "Almuerzo",
-      "caloriesOrTag": "Corte más magro de vacuno · Hierro + Músculo",
+      "proteinFamily": "pollo",
+      "caloriesOrTag": "🍗 Pollo · Alto volumen y pocas calorías",
       "forWho": "Ambos",
-      "lizPortion": "130g tártaro magro + 1.5 tazas primavera de verduras y betarraga (sin pasta)",
-      "fabianPortion": "220g tártaro magro + 1 taza Rigatoni o Arroz + salsa natural albahaca Barilla",
-      "proteinLevel": "Muy Alta (32g Liz / 54g Fabián)",
+      "lizPortion": "140g tiras de pechuga + 2 tazas verduras salteadas (sin arroz)",
+      "fabianPortion": "220g pechuga + verduras salteadas + 1 taza arroz blanco",
+      "proteinLevel": "35g Liz / 54g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
-        "Carne tártaro magro (res)",
+        "Pechuga de pollo deshuesada",
         "Primavera de verduras congelada",
-        "Cebolla malla",
-        "Salsa de tomate natural albahaca (Barilla)"
+        "Brócoli"
       ]
     },
     {
-      "id": "m-alm-opt3",
-      "name": "Filete de Salmón al horno con limón + ensalada de palmitos, tomate cocktail y palta",
+      "id": "m-alm-3",
+      "name": "Filete de Salmón al horno al limón + ensalada de palmitos, tomate y palta",
       "type": "Almuerzo",
-      "caloriesOrTag": "Omega-3 Antiinflamatorio Abdominal",
+      "proteinFamily": "pescado",
+      "caloriesOrTag": "🐟 Pescado · Omega-3 desinflamatorio abdominal",
       "forWho": "Ambos",
-      "lizPortion": "130g salmón al horno + bowl grande de palmitos, tomate cocktail y hojas verdes",
-      "fabianPortion": "200g salmón al horno + 3/4 taza arroz blanco + ensalada de palmitos y palta",
-      "proteinLevel": "Muy Alta (30g Liz / 46g Fabián)",
+      "lizPortion": "130g salmón al horno + bowl grande de palmitos y tomates (sin arroz)",
+      "fabianPortion": "200g salmón al horno + 3/4 taza arroz + ensalada de palmitos y palta",
+      "proteinLevel": "30g Liz / 46g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Salmón filete / porción",
         "Palmitos en agua 400g",
-        "Tomate cocktail",
-        "Limón sutil malla",
+        "Tomate granel / malla",
         "Palta Hass"
       ]
     },
     {
-      "id": "m-alm-opt4",
-      "name": "Lomo vetado desgrasado a la plancha + ensalada chilena fresca y betarraga",
+      "id": "m-alm-4",
+      "name": "Varitas de Reineta al horno/airfryer (sin freír) + ensalada betarraga y verdes",
       "type": "Almuerzo",
-      "caloriesOrTag": "Saciedad prolongada · Cero hinchazón",
+      "proteinFamily": "pescado",
+      "caloriesOrTag": "🐟 Pescado · Crujiente al horno y ligero",
       "forWho": "Ambos",
-      "lizPortion": "130g lomo (retirar borde graso) + tomate con cebolla amortiguada + betarraga",
-      "fabianPortion": "220g lomo + porción de arroz o papas + ensalada tomate-cebolla al aceite de oliva",
-      "proteinLevel": "Muy Alta (31g Liz / 52g Fabián)",
+      "lizPortion": "Porción moderada reineta al horno + ensalada grande tomate y betarraga",
+      "fabianPortion": "Porción doble reineta al horno + 3/4 taza arroz + ensalada con palta",
+      "proteinLevel": "24g Liz / 40g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
+      "ingredients": [
+        "Varitas de reineta",
+        "Betarraga cocida",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-alm-5",
+      "name": "Tártaro de res extra magro salteado con salsa albahaca y verduras primavera",
+      "type": "Almuerzo",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Magra · Máximo hierro y músculo sin grasa",
+      "forWho": "Ambos",
+      "lizPortion": "130g tártaro magro con salsa natural + 1.5 tazas verduras primavera",
+      "fabianPortion": "220g tártaro magro + 1 taza arroz o pasta al dente + verduras",
+      "proteinLevel": "32g Liz / 54g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Carne tártaro magro (res)",
+        "Primavera de verduras congelada"
+      ]
+    },
+    {
+      "id": "m-alm-6",
+      "name": "Lomo vetado desgrasado a la plancha + ensalada chilena y betarraga",
+      "type": "Almuerzo",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Roja · Saciedad potente",
+      "forWho": "Ambos",
+      "lizPortion": "130g lomo (retirar borde graso) + abundante ensalada tomate y betarraga",
+      "fabianPortion": "220g lomo + 3/4 taza arroz + ensalada tomate con aceite de oliva",
+      "proteinLevel": "31g Liz / 52g Fabián",
+      "bellyFriendly": true,
       "ingredients": [
         "Lomo vetado",
         "Tomate granel / malla",
-        "Cebolla malla",
-        "Betarraga cocida",
-        "Aceite de oliva"
+        "Betarraga cocida"
       ]
     },
     {
-      "id": "m-alm-opt5",
-      "name": "Bowl Mediterráneo de Atún al agua, arroz frío/tibio, aceitunas, tomate y palta",
+      "id": "m-alm-7",
+      "name": "Hamburguesa casera de Tártaro al plato + palta, huevo y ensalada",
       "type": "Almuerzo",
-      "caloriesOrTag": "Rápido en 10 min · Definición",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Magra · Low-carb abdomen plano",
       "forWho": "Ambos",
-      "lizPortion": "1 lata atún al agua escurrida + base verde/palmitos + tomate cocktail + 5 aceitunas",
-      "fabianPortion": "1.5 a 2 latas atún al agua + 1 taza arroz + 1/3 palta + tomate y aceite de oliva",
-      "proteinLevel": "Muy Alta (28g Liz / 50g Fabián)",
+      "lizPortion": "1 medallón grande de tártaro (130g) al plato + 1/4 palta + ensalada verde",
+      "fabianPortion": "2 medallones de tártaro (220g) + 1 huevo encima + arroz medido + ensalada",
+      "proteinLevel": "30g Liz / 58g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
+      "ingredients": [
+        "Carne tártaro magro (res)",
+        "Palta Hass",
+        "Huevos bandeja grande",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-alm-8",
+      "name": "Bowl Mediterráneo de Atún al agua, palmitos, palta, tomate y arroz opcional",
+      "type": "Almuerzo",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "🥫 Atún · Listo en 5 minutos · Súper magro",
+      "forWho": "Ambos",
+      "lizPortion": "1 lata atún al agua + palmitos + tomate + 1/4 palta (base verde sin arroz)",
+      "fabianPortion": "2 latas atún al agua + 1 taza arroz + 1/3 palta + tomate al limón",
+      "proteinLevel": "28g Liz / 54g Fabián",
+      "bellyFriendly": true,
       "ingredients": [
         "Atún lomito en agua",
-        "Arroz grado 1",
-        "Aceitunas sevillanas verdes",
-        "Tomate cocktail",
+        "Palmitos en agua 400g",
+        "Palta Hass",
+        "Tomate granel / malla",
+        "Arroz grado 1"
+      ]
+    },
+    {
+      "id": "m-alm-9",
+      "name": "Salmón desmenuzado tibio con espinaca baby, arroz y toque de limón",
+      "type": "Almuerzo",
+      "proteinFamily": "pescado",
+      "caloriesOrTag": "🐟 Pescado · Digestión ligera y Omega-3",
+      "forWho": "Ambos",
+      "lizPortion": "130g salmón + espinaca salteada + 1/3 taza arroz + limón",
+      "fabianPortion": "200g salmón + espinaca + 1 taza arroz + 1/4 palta",
+      "proteinLevel": "29g Liz / 46g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Salmón filete / porción",
+        "Espinaca baby",
+        "Arroz grado 1"
+      ]
+    },
+    {
+      "id": "m-alm-10",
+      "name": "Frittata / Tortilla horneada de verduras primavera, jamón y huevos + ensalada",
+      "type": "Almuerzo",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "🥚 Huevos · Alternativa liviana cuando no quieren carne",
+      "forWho": "Ambos",
+      "lizPortion": "2 huevos + verduras primavera + 1 lámina jamón picada + ensalada tomate",
+      "fabianPortion": "4 huevos + verduras primavera + 2 láminas jamón + 1/2 taza arroz",
+      "proteinLevel": "22g Liz / 40g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Huevos bandeja grande",
+        "Primavera de verduras congelada",
+        "Jamón de pierna laminado",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-cen-1",
+      "name": "Ensalada tibia de Pechuga grillada, palmitos y tomates al limón",
+      "type": "Cena",
+      "proteinFamily": "pollo",
+      "caloriesOrTag": "🍗 Pollo · Quema-grasa nocturna (< 20:00)",
+      "forWho": "Ambos",
+      "lizPortion": "120g pechuga en tiras + palmitos + tomates + limón (cero carbos)",
+      "fabianPortion": "200g pechuga en tiras + palmitos + 1/4 palta + tomates",
+      "proteinLevel": "30g Liz / 48g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Pechuga de pollo deshuesada",
+        "Palmitos en agua 400g",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-cen-2",
+      "name": "Atún al agua al limón con betarraga, palta y huevos duros",
+      "type": "Cena",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "🥫 Atún · Cero hinchazón al despertar",
+      "forWho": "Ambos",
+      "lizPortion": "1 lata atún al agua + betarraga en cubitos + 1 huevo duro",
+      "fabianPortion": "1.5 latas atún al agua + 2 huevos duros + betarraga + 1/4 palta",
+      "proteinLevel": "32g Liz / 46g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Atún lomito en agua",
+        "Betarraga cocida",
+        "Huevos bandeja grande",
         "Palta Hass"
       ]
     },
     {
-      "id": "m-cen-opt1",
-      "name": "Ensalada tibia de Pechuga grillada, palmitos, tomate cocktail y limón",
+      "id": "m-cen-3",
+      "name": "Salteado nocturno de Tártaro magro con verduras primavera",
       "type": "Cena",
-      "caloriesOrTag": "Cena < 20:00 · Quema-grasa nocturna",
-      "forWho": "Ambos",
-      "lizPortion": "120g pechuga en tiras + 1/2 lata palmitos + tomates cocktail + limón y gotitas oliva",
-      "fabianPortion": "200g pechuga en tiras + palmitos + 1/4 palta + ensalada verde abundante",
-      "proteinLevel": "Muy Alta (30g Liz / 48g Fabián)",
-      "bellyFriendly": true,
-      "usesTodayPantry": true,
-      "ingredients": [
-        "Pechuga de pollo deshuesada",
-        "Palmitos en agua 400g",
-        "Tomate cocktail",
-        "Limón sutil malla"
-      ]
-    },
-    {
-      "id": "m-cen-opt2",
-      "name": "Atún al agua al limón con betarraga cocida, palta y huevos duros",
-      "type": "Cena",
-      "caloriesOrTag": "Cena < 20:00 · Cero hinchazón al despertar",
-      "forWho": "Ambos",
-      "lizPortion": "1 lata atún al agua + betarraga en cubos + 1 huevo duro + limón sutil",
-      "fabianPortion": "1 lata atún al agua + 2 huevos duros + betarraga + 1/3 palta Hass",
-      "proteinLevel": "Muy Alta (32g Liz / 42g Fabián)",
-      "bellyFriendly": true,
-      "usesTodayPantry": true,
-      "ingredients": [
-        "Atún lomito en agua",
-        "Betarraga cocida",
-        "Huevos bandeja grande",
-        "Palta Hass",
-        "Limón sutil malla"
-      ]
-    },
-    {
-      "id": "m-cen-opt3",
-      "name": "Salteado ligero de Tártaro magro con primavera de verduras y cebollín/cebolla",
-      "type": "Cena",
-      "caloriesOrTag": "Cena < 20:00 · Reparación muscular limpia",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Magra · Reparación muscular limpia",
       "forWho": "Ambos",
       "lizPortion": "110g tártaro magro salteado con verduras primavera (cero arroz/pan)",
-      "fabianPortion": "190g tártaro magro salteado con verduras primavera + 1 huevo pochado/duro encima",
-      "proteinLevel": "Alta (26g Liz / 48g Fabián)",
+      "fabianPortion": "190g tártaro magro + verduras primavera + 1 huevo encima",
+      "proteinLevel": "26g Liz / 48g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
       "ingredients": [
         "Carne tártaro magro (res)",
-        "Primavera de verduras congelada",
-        "Cebolla malla"
+        "Primavera de verduras congelada"
       ]
     },
     {
-      "id": "m-cen-opt4",
-      "name": "Tortilla de huevos y espinaca/alcachofa + ensalada de tomate al oliva",
+      "id": "m-cen-4",
+      "name": "Salmón a la plancha con espinaca salteada / alcachofas al limón",
       "type": "Cena",
-      "caloriesOrTag": "Cena < 20:00 · Muy digestiva",
+      "proteinFamily": "pescado",
+      "caloriesOrTag": "🐟 Pescado · Cena antiinflamatoria premium",
       "forWho": "Ambos",
-      "lizPortion": "Tortilla de 2 huevos + corazones de alcachofa o espinaca + tomate fresco",
-      "fabianPortion": "Tortilla de 3 huevos + 1 lámina jamón de pierna + alcachofa + tomate",
-      "proteinLevel": "Alta (16g Liz / 28g Fabián)",
+      "lizPortion": "120g salmón + espinaca baby o alcachofas al vapor con limón",
+      "fabianPortion": "180g salmón + espinaca baby + alcachofas al aceite de oliva",
+      "proteinLevel": "26g Liz / 40g Fabián",
       "bellyFriendly": true,
-      "usesTodayPantry": true,
+      "ingredients": [
+        "Salmón filete / porción",
+        "Espinaca baby",
+        "Corazones de alcachofa"
+      ]
+    },
+    {
+      "id": "m-cen-5",
+      "name": "Tiras de Lomo vetado magro al wok con brócoli y tomate fresco",
+      "type": "Cena",
+      "proteinFamily": "carne",
+      "caloriesOrTag": "🥩 Carne Roja · Saciante y low-carb",
+      "forWho": "Ambos",
+      "lizPortion": "110g tiras de lomo sin grasa + abundante brócoli al vapor y tomate",
+      "fabianPortion": "190g tiras de lomo sin grasa + brócoli + 1/4 palta",
+      "proteinLevel": "27g Liz / 45g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Lomo vetado",
+        "Brócoli",
+        "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-cen-6",
+      "name": "Tortilla francesa de espinaca/alcachofa y jamón + ensalada fresca",
+      "type": "Cena",
+      "proteinFamily": "huevo",
+      "caloriesOrTag": "🥚 Huevos · Súper liviana para dormir bien",
+      "forWho": "Ambos",
+      "lizPortion": "Tortilla de 2 huevos + espinaca + ensalada de tomate",
+      "fabianPortion": "Tortilla de 3 huevos + 2 láminas jamón + espinaca + tomate",
+      "proteinLevel": "18g Liz / 32g Fabián",
+      "bellyFriendly": true,
       "ingredients": [
         "Huevos bandeja grande",
-        "Corazones de alcachofa",
         "Espinaca baby",
+        "Jamón de pierna laminado",
         "Tomate granel / malla"
+      ]
+    },
+    {
+      "id": "m-cen-7",
+      "name": "Palta Reina Saludable rellena de Atún al agua y palmitos picados",
+      "type": "Cena",
+      "proteinFamily": "atun",
+      "caloriesOrTag": "🥫 Atún · Fresca sin cocinar en 5 min",
+      "forWho": "Ambos",
+      "lizPortion": "1/2 palta chica rellena con 1 lata atún al agua + palmitos al limón (sin mayo, usar yogurt griego)",
+      "fabianPortion": "1/2 palta grande + 1.5 latas atún al agua + 1 huevo duro picado",
+      "proteinLevel": "28g Liz / 46g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Palta Hass",
+        "Atún lomito en agua",
+        "Palmitos en agua 400g"
+      ]
+    },
+    {
+      "id": "m-cen-8",
+      "name": "Bowl tibio de Pollo desmenuzado con betarraga, brócoli y huevo duro",
+      "type": "Cena",
+      "proteinFamily": "pollo",
+      "caloriesOrTag": "🍗 Pollo · Alta fibra y saciedad",
+      "forWho": "Ambos",
+      "lizPortion": "120g pechuga desmenuzada + brócoli + betarraga",
+      "fabianPortion": "190g pechuga desmenuzada + brócoli + betarraga + 2 huevos duros",
+      "proteinLevel": "29g Liz / 52g Fabián",
+      "bellyFriendly": true,
+      "ingredients": [
+        "Pechuga de pollo deshuesada",
+        "Brócoli",
+        "Betarraga cocida",
+        "Huevos bandeja grande"
       ]
     }
   ],
   "weeklyPlan": [
     {
       "day": "Lunes",
-      "desayuno": "Omelette proteico con jamón de pierna, palta Hass y tomate cocktail",
-      "merienda": "Arándanos frescos + Yogurt Griego (Liz) / Leche Protein 250ml (Fabián)",
-      "almuerzo": "Pechuga de pollo a la plancha al limón + arroz medido + ensalada tomate y palta",
-      "cena": "Atún al agua al limón con betarraga cocida, palta y huevos duros",
+      "desayuno": "Omelette proteico con jamón de pierna, palta Hass y tomate",
+      "merienda": "Yogurt Griego con arándanos (Liz) · Leche Protein 300ml (Fabián)",
+      "almuerzo": "Pechuga de pollo grillada al limón + arroz medido + ensalada tomate-palta",
+      "cena": "Atún al agua al limón con betarraga, palta y huevos duros",
       "completed": false,
-      "notes": "Cero harinas después de las 19:30"
+      "notes": "Almuerzo Pollo · Cena Atún (< 20:00)"
     },
     {
       "day": "Martes",
       "desayuno": "Bowl de Yogurt Griego con arándanos frescos + huevos duros",
-      "merienda": "Rollitos de jamón de pierna con palmitos y aceitunas verdes",
-      "almuerzo": "Tártaro de res salteado con cebolla, salsa albahaca y primavera de verduras",
-      "cena": "Ensalada tibia de Pechuga grillada, palmitos, tomate cocktail y limón",
+      "merienda": "Rollitos de jamón de pierna rellenos con palmitos al limón",
+      "almuerzo": "Tártaro de res extra magro salteado con salsa albahaca y verduras primavera",
+      "cena": "Salmón a la plancha con espinaca salteada / alcachofas al limón",
       "completed": false,
-      "notes": "2L de agua durante el día"
+      "notes": "Almuerzo Carne Magra · Cena Salmón Omega-3"
     },
     {
       "day": "Miércoles",
-      "desayuno": "Huevos revueltos con espinaca baby y lámina de queso + café",
-      "merienda": "Durazno fresco en gajos + infusión Chai Masala / Huevos duros",
-      "almuerzo": "Filete de Salmón al horno con limón + ensalada de palmitos, tomate cocktail y palta",
-      "cena": "Tortilla de huevos y espinaca/alcachofa + ensalada de tomate al oliva",
+      "desayuno": "Huevos revueltos cremosos con espinaca baby y queso mantecoso",
+      "merienda": "Durazno fresco en gajos + Té Chai Masala / Yogurt Griego",
+      "almuerzo": "Filete de Salmón al horno al limón + ensalada de palmitos, tomate y palta",
+      "cena": "Ensalada tibia de Pechuga grillada, palmitos y tomates al limón",
       "completed": false,
-      "notes": "Día alto en Omega-3 antiinflamatorio"
+      "notes": "Almuerzo Salmón · Cena Pollo ligero"
     },
     {
       "day": "Jueves",
-      "desayuno": "Tostada proteica de palta Hass, huevo duro y tomate al limón",
-      "merienda": "Arándanos frescos + Yogurt Griego (Liz) / Leche Protein 250ml (Fabián)",
-      "almuerzo": "Lomo vetado desgrasado a la plancha + ensalada chilena fresca y betarraga",
-      "cena": "Salteado ligero de Tártaro magro con primavera de verduras y cebollín/cebolla",
+      "desayuno": "Tostada Artesano con palta Hass, huevo pochado/duro y semillas/limón",
+      "merienda": "Huevos duros snack con tomatitos y pizca de sal/orégano",
+      "almuerzo": "Lomo vetado desgrasado a la plancha + ensalada chilena y betarraga",
+      "cena": "Palta Reina Saludable rellena de Atún al agua y palmitos picados",
       "completed": false,
-      "notes": "Retirar grasa visible al lomo vetado"
+      "notes": "Almuerzo Lomo Magro · Cena Atún fresca"
     },
     {
       "day": "Viernes",
-      "desayuno": "Omelette proteico con jamón de pierna, palta Hass y tomate cocktail",
-      "merienda": "Rollitos de jamón de pierna con palmitos y aceitunas verdes",
-      "almuerzo": "Bowl Mediterráneo de Atún al agua, arroz frío/tibio, aceitunas, tomate y palta",
-      "cena": "Ensalada tibia de Pechuga grillada, palmitos, tomate cocktail y limón",
+      "desayuno": "Rollitos tibios de jamón de pierna y queso fundido + durazno picado",
+      "merienda": "Yogurt Griego con arándanos (Liz) · Leche Protein 300ml (Fabián)",
+      "almuerzo": "Pollo salteado oriental con verduras primavera y brócoli",
+      "cena": "Salteado nocturno de Tártaro magro con verduras primavera",
       "completed": false,
-      "notes": "Viernes liviano para desinflamar"
+      "notes": "Almuerzo Pollo · Cena Tártaro magro"
     },
     {
       "day": "Sábado",
-      "desayuno": "Bowl de Yogurt Griego con arándanos frescos + huevos duros",
-      "merienda": "Durazno fresco en gajos + infusión Chai Masala / Huevos duros",
-      "almuerzo": "Pechuga de pollo a la plancha al limón + arroz medido + ensalada tomate y palta",
-      "cena": "Atún al agua al limón con betarraga cocida, palta y huevos duros",
+      "desayuno": "Batido / Bowl Proteico Chocolate con Yogurt Griego y arándanos",
+      "merienda": "Mini dip de Atún al agua con limón y bastones de pepino/palmito",
+      "almuerzo": "Varitas de Reineta al horno/airfryer (sin freír) + ensalada betarraga y verdes",
+      "cena": "Tortilla francesa de espinaca/alcachofa y jamón + ensalada fresca",
       "completed": false,
-      "notes": "Opcional 1 comida libre controlada almuerzo (regla 80/20)"
+      "notes": "Sábado flexible (1 comida 80/20 opcional)"
     },
     {
       "day": "Domingo",
-      "desayuno": "Huevos revueltos con espinaca baby y lámina de queso + café",
-      "merienda": "Arándanos frescos + Yogurt Griego (Liz) / Leche Protein 250ml (Fabián)",
-      "almuerzo": "Tártaro de res salteado con cebolla, salsa albahaca y primavera de verduras",
-      "cena": "Tortilla de huevos y espinaca/alcachofa + ensalada de tomate al oliva",
+      "desayuno": "Huevos duros + corazones de alcachofa aliñados al limón y oliva",
+      "merienda": "Porción controlada de Palta Hass con queso en cubitos y aceitunas",
+      "almuerzo": "Hamburguesa casera de Tártaro al plato + palta, huevo y ensalada",
+      "cena": "Bowl tibio de Pollo desmenuzado con betarraga, brócoli y huevo duro",
       "completed": false,
-      "notes": "Dejar cocidos huevos duros para el lunes"
+      "notes": "Dejar listos huevos duros para el lunes"
     }
   ],
   "purchaseHistory": [
@@ -10358,7 +10615,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T16:59:41.039Z",
+  "updatedAt": "2026-11-29T19:28:00.295Z",
   "nutritionProfiles": {
     "liz": {
       "name": "Liz",
@@ -10409,5 +10666,191 @@
       "Fideos instantáneos · alto sodio (retiene líquido en abdomen)",
       "Hallulla + Mermelada · pico de insulina si se busca bajar panza"
     ]
-  }
+  },
+  "pantry": [
+    {
+      "id": "pan-pollo",
+      "name": "Pechuga de pollo deshuesada",
+      "shortName": "Pollo (Pechuga)",
+      "category": "Pollo y Pavo",
+      "proteinFamily": "pollo",
+      "inStock": true
+    },
+    {
+      "id": "pan-salmon",
+      "name": "Salmón filete / porción",
+      "shortName": "Salmón filete",
+      "category": "Pescados y Mariscos",
+      "proteinFamily": "pescado",
+      "inStock": true
+    },
+    {
+      "id": "pan-reineta",
+      "name": "Varitas de reineta",
+      "shortName": "Reineta",
+      "category": "Pescados y Mariscos",
+      "proteinFamily": "pescado",
+      "inStock": true
+    },
+    {
+      "id": "pan-tartaro",
+      "name": "Carne tártaro magro (res)",
+      "shortName": "Carne Tártaro",
+      "category": "Carnes Rojas",
+      "proteinFamily": "carne",
+      "inStock": true
+    },
+    {
+      "id": "pan-lomo",
+      "name": "Lomo vetado",
+      "shortName": "Lomo Vetado",
+      "category": "Carnes Rojas",
+      "proteinFamily": "carne",
+      "inStock": true
+    },
+    {
+      "id": "pan-atun",
+      "name": "Atún lomito en agua",
+      "shortName": "Atún al agua",
+      "category": "Pescados y Mariscos",
+      "proteinFamily": "atun",
+      "inStock": true
+    },
+    {
+      "id": "pan-jamon",
+      "name": "Jamón de pierna laminado",
+      "shortName": "Jamón pierna",
+      "category": "Cerdo",
+      "proteinFamily": "jamon_pavo",
+      "inStock": true
+    },
+    {
+      "id": "pan-yogurt",
+      "name": "Yogurt griego",
+      "shortName": "Yogurt Griego",
+      "category": "Huevos y Lácteos",
+      "proteinFamily": "lacteo",
+      "inStock": true
+    },
+    {
+      "id": "pan-protcho",
+      "name": "Leche Protein Chocolate 1L",
+      "shortName": "Leche Protein",
+      "category": "Huevos y Lácteos",
+      "proteinFamily": "lacteo",
+      "inStock": true
+    },
+    {
+      "id": "pan-queso",
+      "name": "Queso laminado mantecoso",
+      "shortName": "Queso laminado",
+      "category": "Huevos y Lácteos",
+      "proteinFamily": "lacteo",
+      "inStock": true
+    },
+    {
+      "id": "pan-huevos",
+      "name": "Huevos bandeja grande",
+      "shortName": "Huevos",
+      "category": "Huevos y Lácteos",
+      "proteinFamily": "huevo",
+      "inStock": true
+    },
+    {
+      "id": "pan-palta",
+      "name": "Palta Hass",
+      "shortName": "Palta Hass",
+      "category": "Frutas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-palmitos",
+      "name": "Palmitos en agua 400g",
+      "shortName": "Palmitos",
+      "category": "Ensaladas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-tomate",
+      "name": "Tomate granel / malla",
+      "shortName": "Tomates",
+      "category": "Ensaladas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-betarraga",
+      "name": "Betarraga cocida",
+      "shortName": "Betarraga",
+      "category": "Ensaladas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-primavera",
+      "name": "Primavera de verduras congelada",
+      "shortName": "Verduras Primavera",
+      "category": "Verduras",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-arandanos",
+      "name": "Arándanos frescos pote",
+      "shortName": "Arándanos",
+      "category": "Frutas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-durazno",
+      "name": "Durazno fresco",
+      "shortName": "Duraznos",
+      "category": "Frutas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-arroz",
+      "name": "Arroz grado 1",
+      "shortName": "Arroz grado 1",
+      "category": "Abarrotes y Despensa",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-panartesano",
+      "name": "Pan de molde Ideal Artesano",
+      "shortName": "Pan Artesano",
+      "category": "Panadería y Cereales",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-espinaca",
+      "name": "Espinaca baby",
+      "shortName": "Espinaca baby",
+      "category": "Ensaladas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-alcachofa",
+      "name": "Corazones de alcachofa",
+      "shortName": "Alcachofas",
+      "category": "Ensaladas",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    },
+    {
+      "id": "pan-brocoli",
+      "name": "Brócoli",
+      "shortName": "Brócoli",
+      "category": "Verduras",
+      "proteinFamily": "vegetal",
+      "inStock": true
+    }
+  ]
 }

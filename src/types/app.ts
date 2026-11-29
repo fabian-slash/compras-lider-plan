@@ -1,5 +1,24 @@
 export type MealType = 'Desayuno' | 'Merienda' | 'Almuerzo' | 'Cena';
 
+export type ProteinFamily =
+  | 'pollo'
+  | 'pescado'
+  | 'carne'
+  | 'atun'
+  | 'huevo'
+  | 'lacteo'
+  | 'jamon_pavo'
+  | 'vegetal';
+
+export interface PantryItem {
+  id: string;
+  name: string;
+  shortName: string;
+  category: string;
+  proteinFamily?: ProteinFamily;
+  inStock: boolean;
+}
+
 export interface CatalogProduct {
   id: string;
   name: string;
@@ -37,6 +56,7 @@ export interface MealItem {
   id: string;
   name: string;
   type: MealType;
+  proteinFamily?: ProteinFamily;
   caloriesOrTag: string;
   forWho: 'Ambos' | 'Fabián' | 'Liz';
   lizPortion?: string;
@@ -116,6 +136,7 @@ export interface AppState {
     fabian: PersonNutritionProfile;
   };
   pantryHighlights29Nov?: PantryHighlights;
+  pantry?: PantryItem[];
   categories: string[];
   catalog: CatalogProduct[];
   activeCart: CartItem[];
