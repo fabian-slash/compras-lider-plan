@@ -779,11 +779,11 @@ export default function MealPlannerView({
   return (
     <div className="space-y-5 pb-24 lg:pb-10">
       {/* 1. Header + Dual Goals (Liz & Fabián) */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+      <div className="bento-card p-5 shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#2C463F]/10 text-[#2C463F] text-xs font-semibold mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#C69749]" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#2A444A]/10 text-[#2A444A] text-xs font-semibold mb-1">
+              <Sparkles className="w-3.5 h-3.5 text-[#C5835A]" />
               Planificador Contextual · Arrastra, rota o marca &ldquo;Ya no hay&rdquo;
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl text-[#1F2D28] font-semibold">
@@ -798,7 +798,7 @@ export default function MealPlannerView({
             <button
               type="button"
               onClick={() => setShowNewMealForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#2C463F] text-[#2C463F] hover:bg-[#2C463F]/5 text-xs sm:text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#2A444A] text-[#2A444A] hover:bg-[#2A444A]/5 text-xs sm:text-sm font-semibold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Crear plato
@@ -806,7 +806,7 @@ export default function MealPlannerView({
             <button
               type="button"
               onClick={handleSendWeekIngredientsToCart}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-xs sm:text-sm font-semibold shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-xs sm:text-sm font-semibold shadow-xs cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4" />
               Enviar faltantes a Mi Lista
@@ -837,17 +837,17 @@ export default function MealPlannerView({
           <button
             type="button"
             onClick={() => onOpenFocusPerson?.('fabian')}
-            className="w-full min-h-[58px] rounded-2xl bg-[#223B34] hover:bg-[#192D27] text-white px-5 py-3.5 shadow-sm flex items-center justify-between gap-3 transition cursor-pointer"
+            className="w-full min-h-[58px] rounded-2xl bg-[#2A444A] hover:bg-[#1E3338] text-white px-5 py-3.5 shadow-sm flex items-center justify-between gap-3 transition cursor-pointer"
           >
             <div className="text-left">
-              <div className="text-[11px] uppercase tracking-wider text-[#E5B96E] font-bold">
+              <div className="text-[11px] uppercase tracking-wider text-[#E3AE88] font-bold">
                 Pantalla Grande Individual
               </div>
               <div className="font-serif text-lg sm:text-xl font-bold">
                 💪 Ver en Grande: Lo Mío (Fabián)
               </div>
             </div>
-            <span className="px-3 py-1.5 rounded-xl bg-[#E5B96E] text-[#1F2D28] text-xs font-bold shrink-0">
+            <span className="px-3 py-1.5 rounded-xl bg-[#E3AE88] text-[#1F2D28] text-xs font-bold shrink-0">
               Abrir →
             </span>
           </button>
@@ -873,7 +873,7 @@ export default function MealPlannerView({
                 onChange={(e) =>
                   updateWeightGoal('liz', 'currentWeightKg', parseFloat(e.target.value) || 56)
                 }
-                className="w-12 text-center font-bold bg-[#F7F3EB] rounded"
+                className="w-12 text-center font-bold bg-[#F1EAE0] rounded"
               />
               <span>→</span>
               <input
@@ -883,7 +883,7 @@ export default function MealPlannerView({
                 onChange={(e) =>
                   updateWeightGoal('liz', 'targetWeightKg', parseFloat(e.target.value) || 51)
                 }
-                className="w-12 text-center font-bold text-[#2C463F] bg-[#EEF5F1] rounded"
+                className="w-12 text-center font-bold text-[#2A444A] bg-[#EEF5F1] rounded"
               />
               <span>kg</span>
             </div>
@@ -899,7 +899,7 @@ export default function MealPlannerView({
               </div>
             </div>
             <div className="flex items-center gap-1.5 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-[#D4E4DB]">
-              <Scale className="w-3.5 h-3.5 text-[#2C463F]" />
+              <Scale className="w-3.5 h-3.5 text-[#2A444A]" />
               <input
                 type="number"
                 step="0.1"
@@ -907,7 +907,7 @@ export default function MealPlannerView({
                 onChange={(e) =>
                   updateWeightGoal('fabian', 'currentWeightKg', parseFloat(e.target.value) || 78)
                 }
-                className="w-12 text-center font-bold bg-[#F7F3EB] rounded"
+                className="w-12 text-center font-bold bg-[#F1EAE0] rounded"
               />
               <span>→</span>
               <input
@@ -917,7 +917,7 @@ export default function MealPlannerView({
                 onChange={(e) =>
                   updateWeightGoal('fabian', 'targetWeightKg', parseFloat(e.target.value) || 75)
                 }
-                className="w-12 text-center font-bold text-[#2C463F] bg-[#EEF5F1] rounded"
+                className="w-12 text-center font-bold text-[#2A444A] bg-[#EEF5F1] rounded"
               />
               <span>kg</span>
             </div>
@@ -925,9 +925,9 @@ export default function MealPlannerView({
         </div>
 
         {/* Auto-Generator Bar */}
-        <div className="rounded-2xl bg-[#2C463F] text-white p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-[#2A444A] text-white p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="text-xs text-[#D5E6DF]">
-            <strong className="text-[#E5B96E] uppercase tracking-wider mr-2">
+            <strong className="text-[#E3AE88] uppercase tracking-wider mr-2">
               Auto-Armar 7 Días:
             </strong>
             Usa solo lo que hay en casa hoy y nunca repite la misma proteína seguida:
@@ -936,7 +936,7 @@ export default function MealPlannerView({
             <button
               type="button"
               onClick={() => handleGenerateSmartPlan('pantry')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E5B96E] hover:bg-[#d9ab5c] text-[#1F2D28] text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E3AE88] hover:bg-[#D49A70] text-[#1F2D28] text-xs font-bold cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Armar según Despensa Actual
@@ -972,7 +972,7 @@ export default function MealPlannerView({
               <button
                 type="button"
                 onClick={handleReplaceAllOutOfStockMeals}
-                className="px-3.5 py-1.5 rounded-lg bg-[#2C463F] text-white text-xs font-bold cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-[#2A444A] text-white text-xs font-bold cursor-pointer"
               >
                 ✨ Reemplazarlas por Salmón / Carne / Atún disponible
               </button>
@@ -994,7 +994,7 @@ export default function MealPlannerView({
               <button
                 type="button"
                 onClick={() => onSwitchTab('super')}
-                className="px-2.5 py-1 rounded-lg bg-[#2C463F] text-white text-xs font-semibold cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#2A444A] text-white text-xs font-semibold cursor-pointer"
               >
                 Ver Lista del Súper →
               </button>
@@ -1106,7 +1106,7 @@ export default function MealPlannerView({
                       }
                       className={`px-2.5 py-1 rounded-full text-xs font-medium border cursor-pointer ${
                         active
-                          ? 'bg-[#2C463F] text-white border-[#2C463F]'
+                          ? 'bg-[#2A444A] text-white border-[#2A444A]'
                           : 'bg-white text-[#4A5750] border-[#D8CEB8]'
                       }`}
                     >
@@ -1120,7 +1120,7 @@ export default function MealPlannerView({
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
               >
                 Guardar plato
               </button>
@@ -1130,11 +1130,11 @@ export default function MealPlannerView({
       </div>
 
       {/* 2. LIVE PANTRY BAR: "¿Qué hay en casa y qué YA NO HAY?" */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-3">
+      <div className="bento-card p-5 shadow-xs space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#1F2D28] flex items-center gap-2">
-              <Refrigerator className="w-5 h-5 text-[#2C463F]" />
+              <Refrigerator className="w-5 h-5 text-[#2A444A]" />
               Mi Despensa y Refrigerador en Vivo (Toca algo cuando &ldquo;Ya no hay&rdquo;)
             </h2>
             <p className="text-xs text-[#5F6B64]">
@@ -1147,11 +1147,11 @@ export default function MealPlannerView({
               value={newPantryInput}
               onChange={(e) => setNewPantryInput(e.target.value)}
               placeholder="+ Sumar a despensa..."
-              className="px-3 py-1.5 rounded-xl bg-[#F7F3EB] border border-[#DDD4C3] text-xs w-40"
+              className="px-3 py-1.5 rounded-xl bg-[#F1EAE0] border border-[#DDD4C3] text-xs w-40"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-xl bg-[#2C463F] text-white text-xs font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#2A444A] text-white text-xs font-semibold cursor-pointer"
             >
               OK
             </button>
@@ -1177,7 +1177,7 @@ export default function MealPlannerView({
               )}
               <span>{item.shortName}</span>
               {item.inStock && item.qtyLabel && (
-                <span className="px-1.5 py-0.2 rounded bg-[#2C463F]/12 text-[10px] font-extrabold text-[#1D4636]">
+                <span className="px-1.5 py-0.2 rounded bg-[#2A444A]/12 text-[10px] font-extrabold text-[#1D4636]">
                   {item.qtyLabel}
                 </span>
               )}
@@ -1198,7 +1198,7 @@ export default function MealPlannerView({
             <button
               type="button"
               onClick={handleReplaceAllOutOfStockMeals}
-              className="font-bold text-[#2C463F] hover:underline cursor-pointer"
+              className="font-bold text-[#2A444A] hover:underline cursor-pointer"
             >
               ✨ Ajustar toda la semana a lo que sí queda en casa →
             </button>
@@ -1235,11 +1235,11 @@ export default function MealPlannerView({
       />
 
       {/* 3. DRAGGABLE HEALTHY OPTIONS TRAY ("Arrastra cualquier opción a un día") */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-3.5">
+      <div className="bento-card p-5 shadow-xs space-y-3.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#1F2D28] flex items-center gap-2">
-              <GripVertical className="w-5 h-5 text-[#C69749]" />
+              <GripVertical className="w-5 h-5 text-[#C5835A]" />
               Banco de Opciones Saludables (Arrástralas directo a cualquier día abajo)
             </h2>
             <p className="text-xs text-[#5F6B64]">
@@ -1267,7 +1267,7 @@ export default function MealPlannerView({
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                     trayMealType === tab.t
-                      ? 'bg-[#2C463F] text-white'
+                      ? 'bg-[#2A444A] text-white'
                       : 'text-[#5F6B64] hover:text-[#1F2D28]'
                   }`}
                 >
@@ -1277,12 +1277,12 @@ export default function MealPlannerView({
               ))}
             </div>
 
-            <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2C463F] cursor-pointer bg-[#EEF5F1] px-3 py-1.5 rounded-xl border border-[#B7D7C5]">
+            <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2A444A] cursor-pointer bg-[#EEF5F1] px-3 py-1.5 rounded-xl border border-[#B7D7C5]">
               <input
                 type="checkbox"
                 checked={onlyInStockTray}
                 onChange={(e) => setOnlyInStockTray(e.target.checked)}
-                className="accent-[#2C463F]"
+                className="accent-[#2A444A]"
               />
               Solo lo que hay en casa
             </label>
@@ -1307,8 +1307,8 @@ export default function MealPlannerView({
               onClick={() => setTrayProteinFilter(pf.id)}
               className={`shrink-0 px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
                 trayProteinFilter === pf.id
-                  ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                  : 'bg-white text-[#4A5750] border-[#E6DFD1] hover:border-[#2C463F]/40'
+                  ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                  : 'bg-white text-[#4A5750] border-[#C7B7A4] hover:border-[#2A444A]/40'
               }`}
             >
               {pf.label}
@@ -1338,7 +1338,7 @@ export default function MealPlannerView({
                 className={`rounded-xl border p-3 flex flex-col justify-between gap-2 cursor-grab active:cursor-grabbing transition shadow-2xs ${
                   missing.length > 0
                     ? 'bg-stone-100/80 border-stone-300 opacity-75'
-                    : 'bg-[#FAF7F0] border-[#DED5C3] hover:border-[#2C463F] hover:bg-white'
+                    : 'bg-[#FAF7F0] border-[#DED5C3] hover:border-[#2A444A] hover:bg-white'
                 }`}
               >
                 <div className="space-y-1">
@@ -1354,7 +1354,7 @@ export default function MealPlannerView({
                     {meal.name}
                   </div>
                   {meal.proteinLevel && (
-                    <div className="text-[10px] text-[#2C463F] font-medium">
+                    <div className="text-[10px] text-[#2A444A] font-medium">
                       Prot: {meal.proteinLevel}
                     </div>
                   )}
@@ -1369,7 +1369,7 @@ export default function MealPlannerView({
                   <button
                     type="button"
                     onClick={() => setAssigningMealMobile(meal)}
-                    className="text-[11px] font-bold text-[#2C463F] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-[#2A444A] hover:underline cursor-pointer"
                   >
                     📌 Poner en un día...
                   </button>
@@ -1393,7 +1393,7 @@ export default function MealPlannerView({
 
         {/* Mobile / 1-Tap Day Assigner Bar */}
         {assigningMealMobile && (
-          <div className="rounded-xl bg-[#2C463F] text-white p-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="rounded-xl bg-[#2A444A] text-white p-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs">
               ¿En qué día quieres poner <strong>&ldquo;{assigningMealMobile.name}&rdquo;</strong> ({assigningMealMobile.type})?
             </span>
@@ -1418,7 +1418,7 @@ export default function MealPlannerView({
                       );
                       setAssigningMealMobile(null);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-[#E5B96E] text-[#1F2D28] text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#E3AE88] text-[#1F2D28] text-xs font-bold cursor-pointer"
                   >
                     {d.day.slice(0, 3)}
                   </button>
@@ -1437,7 +1437,7 @@ export default function MealPlannerView({
       </div>
 
       {/* 4. WEEKLY CALENDAR WITH DRAG & DROP + "YA COMÍ / ROTAR" + "YA NO HAY" */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+      <div className="bento-card p-5 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-serif text-xl font-semibold text-[#1F2D28]">
@@ -1447,7 +1447,7 @@ export default function MealPlannerView({
               • <strong>Arrastra (⠿)</strong> cualquier plato para intercambiarlo de día · • Toca <strong>🔄 Otro sin repetir</strong> si ya comiste esa proteína · • Toca <strong>🚫 Ya no hay</strong> si se acabó el ingrediente.
             </p>
           </div>
-          <div className="px-3 py-1.5 rounded-full bg-[#F2EDE2] text-xs font-bold text-[#2C463F]">
+          <div className="px-3 py-1.5 rounded-full bg-[#F2EDE2] text-xs font-bold text-[#2A444A]">
             Cumplidos: {completedDays} / 7 días
           </div>
         </div>
@@ -1459,7 +1459,7 @@ export default function MealPlannerView({
               className={`rounded-2xl border p-4 transition ${
                 dayObj.completed
                   ? 'bg-[#EEF5F1] border-[#9EC5B2]'
-                  : 'bg-[#FAF7F0] border-[#E6DFD1]'
+                  : 'bg-[#FAF7F0] border-[#C7B7A4]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1469,7 +1469,7 @@ export default function MealPlannerView({
                     onClick={() => updateDaySlot(dayIdx, 'completed', !dayObj.completed)}
                     className={`w-6 h-6 rounded-lg flex items-center justify-center border-2 cursor-pointer ${
                       dayObj.completed
-                        ? 'bg-[#2C463F] border-[#2C463F] text-white'
+                        ? 'bg-[#2A444A] border-[#2A444A] text-white'
                         : 'bg-white border-[#B9B09F]'
                     }`}
                   >
@@ -1533,16 +1533,16 @@ export default function MealPlannerView({
                       }}
                       className={`rounded-xl border p-3 flex flex-col justify-between gap-2 transition ${
                         isDropTarget
-                          ? 'bg-[#E3F2EA] border-2 border-dashed border-[#2C463F] scale-[1.01]'
+                          ? 'bg-[#E3F2EA] border-2 border-dashed border-[#2A444A] scale-[1.01]'
                           : missingIngs.length > 0
                           ? 'bg-rose-50/60 border-rose-300'
-                          : 'bg-white border-[#E6DFD1] hover:border-[#B9B09F]'
+                          : 'bg-white border-[#C7B7A4] hover:border-[#B9B09F]'
                       }`}
                     >
                       <div className="space-y-2">
                         {/* Slot Top Header + Drag Grip + Protein Pill */}
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2C463F] inline-flex items-center gap-1 cursor-grab">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2A444A] inline-flex items-center gap-1 cursor-grab">
                             <GripVertical className="w-3.5 h-3.5 text-[#9AA29C]" />
                             {slot.label}
                           </span>
@@ -1580,7 +1580,7 @@ export default function MealPlannerView({
                             type="button"
                             onClick={() => handleSmartContextRotate(dayIdx, slot.key)}
                             title="Elegir otra proteína disponible que no hayas comido recién"
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#EEF5F1] hover:bg-[#2C463F] hover:text-white text-[#1D4636] text-[11px] font-semibold transition cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#EEF5F1] hover:bg-[#2A444A] hover:text-white text-[#1D4636] text-[11px] font-semibold transition cursor-pointer"
                           >
                             <RefreshCw className="w-3 h-3" />
                             Ya comí / Variar
@@ -1658,10 +1658,10 @@ export default function MealPlannerView({
       {/* 5. CONTEXT-AWARE SWAP MODAL ("Cambiar plato según despensa y lo que ya comí") */}
       {swapModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-2xl space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bento-card p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3 border-b border-[#ECE5D8] pb-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#C69749]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C5835A]">
                   Cambio Inteligente en Contexto · {state.weeklyPlan[swapModal.dayIdx]?.day} (
                   {SLOT_TO_MEALTYPE[swapModal.slotKey]})
                 </span>
@@ -1689,7 +1689,7 @@ export default function MealPlannerView({
                     key={opt.meal.id}
                     className={`rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       opt.available
-                        ? 'bg-[#FAF7F0] border-[#DED5C3] hover:border-[#2C463F]'
+                        ? 'bg-[#FAF7F0] border-[#DED5C3] hover:border-[#2A444A]'
                         : 'bg-stone-100 border-stone-200 opacity-65'
                     }`}
                   >
@@ -1706,7 +1706,7 @@ export default function MealPlannerView({
                           </span>
                         )}
                         {opt.available && (!opt.changesCurrentProtein || !opt.avoidsNeighbors) && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF5F1] text-[#2C463F]">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF5F1] text-[#2A444A]">
                             ✅ Disponible en despensa
                           </span>
                         )}
@@ -1730,7 +1730,7 @@ export default function MealPlannerView({
                         updateDaySlot(swapModal.dayIdx, swapModal.slotKey, opt.meal.name);
                         setSwapModal(null);
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-xs font-bold shrink-0 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-xs font-bold shrink-0 cursor-pointer"
                     >
                       Elegir este
                     </button>

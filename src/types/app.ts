@@ -156,6 +156,8 @@ export interface AppState {
   applianceRecipes?: ApplianceRecipe[];
   personalChecks?: Record<string, boolean>;
   waterGlasses?: Record<string, number>;
+  quickNotes?: string;
+  habitChecks?: Record<string, boolean>;
   categories: string[];
   catalog: CatalogProduct[];
   activeCart: CartItem[];

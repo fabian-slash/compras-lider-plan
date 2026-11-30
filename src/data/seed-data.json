@@ -8268,8 +8268,8 @@
   "weeklyPlan": [
     {
       "day": "Lunes",
-      "desayuno": "Omelette proteico con jamón de pierna, palta Hass y tomate",
-      "merienda": "Bowl fresco de Yogurt Griego con Cerezas naturales (250g en casa)",
+      "desayuno": "Huevos revueltos cremosos con espinaca baby y queso mantecoso",
+      "merienda": "Tutti Frutti Fit en Picadora (Durazno + Arándanos + Limón) con Yogurt Griego",
       "almuerzo": "Tallarines al dente con salsa boloñesa fit de Carne Tártara magra",
       "cena": "Ensalada proteica de Atún Líder al limón con Corazones de Alcachofa y Palta",
       "completed": false,
@@ -10816,7 +10816,7 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-29T20:04:26.086Z",
+  "updatedAt": "2026-11-29T23:46:27.977Z",
   "nutritionProfiles": {
     "liz": {
       "name": "Liz",
@@ -11301,5 +11301,8 @@
       "lizTip": "1 lata de atún + abundante palmito picado + 1/4 palta al limón (cena perfecta < 320 kcal).",
       "fabianTip": "2 latas de atún + palmitos + 1/3 palta: 50g de proteína limpia sin encender la cocina."
     }
-  ]
+  ],
+  "waterGlasses": {
+    "fabian-Lunes": 0
+  }
 }

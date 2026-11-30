@@ -185,7 +185,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
   return (
     <div className="space-y-5 pb-24 lg:pb-10">
       {/* Header */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+      <div className="bento-card p-5 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F2D28]">
@@ -207,7 +207,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
             <button
               type="button"
               onClick={() => setShowAddForm((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-sm font-semibold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Agregar producto definitivo
@@ -216,7 +216,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
         </div>
 
         {toastMsg && (
-          <div className="rounded-xl bg-[#2C463F] text-white text-xs font-semibold px-4 py-2.5">
+          <div className="rounded-xl bg-[#2A444A] text-white text-xs font-semibold px-4 py-2.5">
             ✓ {toastMsg}
           </div>
         )}
@@ -232,7 +232,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
             />
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-[#2C463F] text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#2A444A] text-white text-xs font-semibold cursor-pointer"
             >
               Crear
             </button>
@@ -300,7 +300,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
             <div>
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
               >
                 Guardar en catálogo
               </button>
@@ -317,7 +317,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por nombre o categoría (aguas, verduras, ensaladas, carnes rojas, pollo, cerdo, pescados, mariscos)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F7F3EB] border border-[#DDD4C3] text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F1EAE0] border border-[#DDD4C3] text-sm"
             />
           </div>
           <button
@@ -325,8 +325,8 @@ export default function CatalogView({ state, onUpdateState }: Props) {
             onClick={() => setOnlyFavorites((v) => !v)}
             className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer ${
               onlyFavorites
-                ? 'bg-[#C69749] text-white border-[#C69749]'
-                : 'bg-white text-[#4A5750] border-[#E6DFD1]'
+                ? 'bg-[#C5835A] text-white border-[#C5835A]'
+                : 'bg-white text-[#4A5750] border-[#C7B7A4]'
             }`}
           >
             <Star className="w-3.5 h-3.5 fill-current" />
@@ -341,8 +341,8 @@ export default function CatalogView({ state, onUpdateState }: Props) {
             onClick={() => setSelectedCategory('Todas')}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
               selectedCategory === 'Todas'
-                ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                : 'bg-white text-[#4A5750] border-[#E6DFD1]'
+                ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                : 'bg-white text-[#4A5750] border-[#C7B7A4]'
             }`}
           >
             Todas ({state.catalog.length})
@@ -357,8 +357,8 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                 onClick={() => setSelectedCategory(active ? 'Todas' : cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
                   active
-                    ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                    : 'bg-white text-[#4A5750] border-[#E6DFD1] hover:border-[#2C463F]/40'
+                    ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                    : 'bg-white text-[#4A5750] border-[#C7B7A4] hover:border-[#2A444A]/40'
                 }`}
               >
                 {meta.emoji} {cat} ({categoryCounts[cat] || 0})
@@ -377,7 +377,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
           return (
             <div
               key={prod.id}
-              className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-4 flex flex-col justify-between gap-3 hover:border-[#C5BBA6] transition"
+              className="bento-card p-4 flex flex-col justify-between gap-3 hover:border-[#C5BBA6] transition"
             >
               {isEditing ? (
                 <div className="space-y-2.5">
@@ -385,13 +385,13 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F7F3EB] border border-[#D8CEB8] text-sm font-semibold"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#F1EAE0] border border-[#D8CEB8] text-sm font-semibold"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={editCategory}
                       onChange={(e) => setEditCategory(e.target.value)}
-                      className="px-2 py-1.5 rounded-lg bg-[#F7F3EB] border border-[#D8CEB8] text-xs"
+                      className="px-2 py-1.5 rounded-lg bg-[#F1EAE0] border border-[#D8CEB8] text-xs"
                     >
                       {state.categories.map((c) => (
                         <option key={c} value={c}>
@@ -403,7 +403,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                       type="number"
                       value={editPrice}
                       onChange={(e) => setEditPrice(e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg bg-[#F7F3EB] border border-[#D8CEB8] text-sm font-bold"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#F1EAE0] border border-[#D8CEB8] text-sm font-bold"
                     />
                   </div>
                   <div className="flex justify-end gap-2">
@@ -417,7 +417,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                     <button
                       type="button"
                       onClick={() => saveEdit(prod)}
-                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#2C463F] text-white text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#2A444A] text-white text-xs font-semibold cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Guardar
@@ -445,7 +445,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                             }))
                           }
                           className={`p-1 rounded cursor-pointer ${
-                            prod.isFavorite ? 'text-[#C69749]' : 'text-[#C5BBA6] hover:text-[#C69749]'
+                            prod.isFavorite ? 'text-[#C5835A]' : 'text-[#C5BBA6] hover:text-[#C5835A]'
                           }`}
                         >
                           <Star className={`w-4 h-4 ${prod.isFavorite ? 'fill-current' : ''}`} />
@@ -488,7 +488,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                       <div className="text-[11px] text-[#6E7871]">
                         Precio referencia ({prod.unit})
                       </div>
-                      <div className="font-serif text-xl font-bold text-[#2C463F]">
+                      <div className="font-serif text-xl font-bold text-[#2A444A]">
                         {formatCLP(prod.referencePrice)}
                         {prod.isEstimated && (
                           <span className="ml-1.5 text-[10px] font-sans font-bold text-[#9D6B1E] bg-[#FDF3DF] px-1.5 py-0.5 rounded">
@@ -506,7 +506,7 @@ export default function CatalogView({ state, onUpdateState }: Props) {
                     <button
                       type="button"
                       onClick={() => handleAddToShoppingList(prod)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-xs font-semibold shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-xs font-semibold shrink-0 cursor-pointer"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" />
                       + Mi Lista

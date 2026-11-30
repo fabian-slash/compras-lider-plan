@@ -138,12 +138,12 @@ export default function ApplianceStation({
   };
 
   return (
-    <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+    <div className="bento-card p-5 shadow-xs space-y-4">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF5F1] text-[#2C463F] text-xs font-bold mb-1">
-            <Sparkles className="w-3.5 h-3.5 text-[#C69749]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF5F1] text-[#2A444A] text-xs font-bold mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#C5835A]" />
             Tus Máquinas en Casa · Jugos Verdes, Salsas Caseras &amp; Picados Fit
           </div>
           <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#1F2D28]">
@@ -173,7 +173,7 @@ export default function ApplianceStation({
                 onClick={() => setFilterAppliance(t.id as 'all' | 'licuadora' | 'picadora')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                   filterAppliance === t.id
-                    ? 'bg-[#2C463F] text-white'
+                    ? 'bg-[#2A444A] text-white'
                     : 'text-[#5F6B64] hover:text-[#1F2D28]'
                 }`}
               >
@@ -185,7 +185,7 @@ export default function ApplianceStation({
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-[#2C463F] text-[#2C463F] text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-[#2A444A] text-[#2A444A] text-xs font-semibold cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Nueva idea
@@ -245,20 +245,20 @@ export default function ApplianceStation({
               className="w-full px-3 py-2 rounded-lg bg-white border border-[#D8CEB8] text-xs"
             />
           </div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#2C463F]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#2A444A]">
             <label className="inline-flex items-center gap-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={newTakesLemon}
                 onChange={(e) => setNewTakesLemon(e.target.checked)}
-                className="accent-[#2C463F]"
+                className="accent-[#2A444A]"
               />
               🍋 Sí lleva limón
             </label>
           </div>
           <button
             type="submit"
-            className="py-2 px-4 rounded-lg bg-[#2C463F] text-white text-xs font-bold cursor-pointer"
+            className="py-2 px-4 rounded-lg bg-[#2A444A] text-white text-xs font-bold cursor-pointer"
           >
             Guardar receta
           </button>
@@ -281,7 +281,7 @@ export default function ApplianceStation({
                 onStartDragRecipe(rec.title, rec.targetSlot);
               }}
               onDragEnd={onEndDragRecipe}
-              className="rounded-2xl bg-[#FAF7F0] border border-[#E2DAC9] hover:border-[#2C463F] p-4 flex flex-col justify-between gap-3 transition cursor-grab active:cursor-grabbing"
+              className="rounded-2xl bg-[#FAF7F0] border border-[#E2DAC9] hover:border-[#2A444A] p-4 flex flex-col justify-between gap-3 transition cursor-grab active:cursor-grabbing"
             >
               <div className="space-y-2">
                 {/* Top Badges */}
@@ -323,15 +323,15 @@ export default function ApplianceStation({
                   className={`rounded-xl p-2.5 text-xs leading-relaxed border ${
                     rec.takesLemon
                       ? 'bg-[#F3F9EC] border-[#CBE3B3] text-[#284718]'
-                      : 'bg-white border-[#E6DFD1] text-[#4A5750]'
+                      : 'bg-white border-[#C7B7A4] text-[#4A5750]'
                   }`}
                 >
                   {rec.lemonExplanation}
                 </div>
 
                 {/* Small Machine Practical Tip */}
-                <div className="rounded-xl bg-white border border-[#E6DFD1] p-2.5 text-xs text-[#3C4A43]">
-                  <strong className="text-[#2C463F]">
+                <div className="rounded-xl bg-white border border-[#C7B7A4] p-2.5 text-xs text-[#3C4A43]">
+                  <strong className="text-[#2A444A]">
                     ⚡ Truco {rec.appliance === 'licuadora' ? 'vaso pequeño' : 'picadora'}:
                   </strong>{' '}
                   {rec.miniMachineTip}
@@ -371,7 +371,7 @@ export default function ApplianceStation({
 
                 {/* Expandable Step-by-Step + Liz & Fabián Portions */}
                 {isOpen && (
-                  <div className="pt-2 border-t border-[#E6DFD1] space-y-2 text-xs">
+                  <div className="pt-2 border-t border-[#C7B7A4] space-y-2 text-xs">
                     <ol className="list-decimal list-inside space-y-1 text-[#3C4A43]">
                       {rec.steps.map((st, idx) => (
                         <li key={idx}>{st}</li>
@@ -390,7 +390,7 @@ export default function ApplianceStation({
               </div>
 
               {/* Action Footer */}
-              <div className="pt-2 border-t border-[#E6DFD1] space-y-2">
+              <div className="pt-2 border-t border-[#C7B7A4] space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -412,7 +412,7 @@ export default function ApplianceStation({
                     <button
                       type="button"
                       onClick={() => setAssigningId(isAssigning ? null : rec.id)}
-                      className="px-2.5 py-1 rounded-lg bg-[#2C463F] text-white text-[11px] font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#2A444A] text-white text-[11px] font-semibold cursor-pointer"
                     >
                       📌 Al menú
                     </button>
@@ -420,7 +420,7 @@ export default function ApplianceStation({
                       type="button"
                       onClick={() => handleAddRecipeIngredientsToCart(rec)}
                       title="Enviar ingredientes a Mi Lista de Compra"
-                      className="p-1.5 rounded-lg border border-[#2C463F]/30 text-[#2C463F] hover:bg-[#2C463F]/10 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[#2A444A]/30 text-[#2A444A] hover:bg-[#2A444A]/10 cursor-pointer"
                     >
                       <ShoppingCart className="w-3.5 h-3.5" />
                     </button>
@@ -428,7 +428,7 @@ export default function ApplianceStation({
                 </div>
 
                 {isAssigning && (
-                  <div className="rounded-lg bg-[#2C463F] text-white p-2 flex flex-wrap items-center justify-between gap-1">
+                  <div className="rounded-lg bg-[#2A444A] text-white p-2 flex flex-wrap items-center justify-between gap-1">
                     <span className="text-[10px] font-semibold">
                       Poner en {rec.targetSlot} del día:
                     </span>
@@ -441,7 +441,7 @@ export default function ApplianceStation({
                             onAssignToDay(rec.title, rec.targetSlot, dIdx);
                             setAssigningId(null);
                           }}
-                          className="px-2 py-0.5 rounded bg-[#E5B96E] text-[#1F2D28] text-[10px] font-bold cursor-pointer"
+                          className="px-2 py-0.5 rounded bg-[#E3AE88] text-[#1F2D28] text-[10px] font-bold cursor-pointer"
                         >
                           {d.day.slice(0, 3)}
                         </button>

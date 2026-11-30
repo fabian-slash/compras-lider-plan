@@ -234,14 +234,14 @@ export default function PersonalFocusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#F7F3EB] text-[#1F2D28] flex flex-col overflow-hidden overscroll-contain"
+      className="fixed inset-0 z-50 bg-[#F1EAE0] text-[#1F2D28] flex flex-col overflow-hidden overscroll-contain"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Top Bar (Safe-area aware for iPhone Dynamic Island / Notch & Android status bar) */}
       <header
         className={`shrink-0 px-4 sm:px-6 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3.5 shadow-sm text-white transition-colors ${
-          isLiz ? 'bg-[#5D3340]' : 'bg-[#223B34]'
+          isLiz ? 'bg-[#5D3340]' : 'bg-[#2A444A]'
         }`}
       >
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -260,7 +260,7 @@ export default function PersonalFocusModal({
               type="button"
               onClick={() => onSwitchPerson('fabian')}
               className={`px-3.5 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${
-                !isLiz ? 'bg-white text-[#223B34] shadow-xs' : 'text-white/80 hover:text-white'
+                !isLiz ? 'bg-white text-[#2A444A] shadow-xs' : 'text-white/80 hover:text-white'
               }`}
             >
               💪 Mi Plan (Fabián)
@@ -329,12 +329,12 @@ export default function PersonalFocusModal({
             {/* Big Weight Pill + Meals Done Counter */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <div className="rounded-2xl bg-white border border-[#E2DAC9] px-4 py-3 flex items-center gap-2.5">
-                <Scale className={`w-5 h-5 ${isLiz ? 'text-[#7B3B4C]' : 'text-[#2C463F]'}`} />
+                <Scale className={`w-5 h-5 ${isLiz ? 'text-[#7B3B4C]' : 'text-[#2A444A]'}`} />
                 <div>
                   <div className="text-[11px] font-bold uppercase text-[#6E7871]">Peso → Meta</div>
                   <div className="text-lg font-extrabold text-[#1F2D28]">
                     {profile.currentWeightKg} kg →{' '}
-                    <span className={isLiz ? 'text-[#7B3B4C]' : 'text-[#2C463F]'}>
+                    <span className={isLiz ? 'text-[#7B3B4C]' : 'text-[#2A444A]'}>
                       {profile.targetWeightKg} kg
                     </span>
                   </div>
@@ -346,7 +346,7 @@ export default function PersonalFocusModal({
                   <div className="text-[11px] font-bold uppercase text-[#6E7871]">
                     Comidas hoy
                   </div>
-                  <div className="text-lg font-extrabold text-[#2C463F]">
+                  <div className="text-lg font-extrabold text-[#2A444A]">
                     {completedMealsToday} / 4 listas
                   </div>
                 </div>
@@ -357,7 +357,7 @@ export default function PersonalFocusModal({
           {viewMode === 'day' ? (
             <>
               {/* Day Selector Bar (Large Touch Pills + Prev/Next Arrows + Swipeable on iOS/Android) */}
-              <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-3 sm:p-4 space-y-3">
+              <div className="bento-card p-3 sm:p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -374,7 +374,7 @@ export default function PersonalFocusModal({
                     <div className="font-serif text-2xl sm:text-3xl font-bold text-[#1F2D28]">
                       {currentDay.day}
                       {dayIdx === 0 && (
-                        <span className="ml-2 text-xs font-sans font-bold px-2.5 py-1 rounded-full bg-[#E5B96E]/30 text-[#6B4A14] align-middle">
+                        <span className="ml-2 text-xs font-sans font-bold px-2.5 py-1 rounded-full bg-[#E3AE88]/30 text-[#6B4A14] align-middle">
                           Mañana
                         </span>
                       )}
@@ -407,7 +407,7 @@ export default function PersonalFocusModal({
                           active
                             ? isLiz
                               ? 'bg-[#5D3340] text-white shadow-xs'
-                              : 'bg-[#223B34] text-white shadow-xs'
+                              : 'bg-[#2A444A] text-white shadow-xs'
                             : 'bg-[#F4EFE4] text-[#4A5750] hover:bg-[#E8E0CF]'
                         }`}
                       >
@@ -434,7 +434,7 @@ export default function PersonalFocusModal({
                       className={`rounded-3xl border-2 p-5 sm:p-6 flex flex-col justify-between gap-4 transition ${
                         isDone
                           ? 'bg-[#EAF4EE] border-[#7AB397]'
-                          : 'bg-[#FFFCF7] border-[#E4DDD0]'
+                          : 'bg-[#FAF6EF] border-[#9E8872]'
                       }`}
                     >
                       <div className="space-y-3">
@@ -445,13 +445,13 @@ export default function PersonalFocusModal({
                               className={`w-10 h-10 rounded-2xl flex items-center justify-center ${
                                 isLiz
                                   ? 'bg-[#5D3340]/10 text-[#5D3340]'
-                                  : 'bg-[#223B34]/10 text-[#223B34]'
+                                  : 'bg-[#2A444A]/10 text-[#2A444A]'
                               }`}
                             >
                               {slot.icon}
                             </div>
                             <div>
-                              <div className="text-sm font-extrabold uppercase tracking-wider text-[#2C463F]">
+                              <div className="text-sm font-extrabold uppercase tracking-wider text-[#2A444A]">
                                 {slot.label}
                               </div>
                               <div className="text-xs text-[#6E7871]">{slot.timeHint}</div>
@@ -502,10 +502,10 @@ export default function PersonalFocusModal({
                         onClick={() => toggleMealDone(currentDay.day, slot.key)}
                         className={`w-full min-h-[50px] rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer ${
                           isDone
-                            ? 'bg-[#2C463F] text-white'
+                            ? 'bg-[#2A444A] text-white'
                             : isLiz
                             ? 'bg-[#5D3340] hover:bg-[#4a2732] text-white'
-                            : 'bg-[#223B34] hover:bg-[#192c27] text-white'
+                            : 'bg-[#2A444A] hover:bg-[#1E3338] text-white'
                         }`}
                       >
                         <Check className="w-5 h-5 stroke-[2.5]" />
@@ -517,7 +517,7 @@ export default function PersonalFocusModal({
               </div>
 
               {/* Daily Hydration Bar (8 Glasses) */}
-              <div className="rounded-3xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bento-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="font-serif text-lg font-bold text-[#1F2D28] flex items-center gap-2">
                     <Droplets className="w-5 h-5 text-sky-600" />
@@ -554,13 +554,13 @@ export default function PersonalFocusModal({
               {state.weeklyPlan.map((d, idx) => (
                 <div
                   key={d.day}
-                  className="rounded-3xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 space-y-3"
+                  className="bento-card p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between border-b border-[#ECE5D8] pb-2.5">
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1F2D28]">
                       {d.day}
                       {idx === 0 && (
-                        <span className="ml-2 text-xs font-sans font-bold px-2.5 py-0.5 rounded-full bg-[#E5B96E]/30 text-[#6B4A14]">
+                        <span className="ml-2 text-xs font-sans font-bold px-2.5 py-0.5 rounded-full bg-[#E3AE88]/30 text-[#6B4A14]">
                           Mañana
                         </span>
                       )}
@@ -571,7 +571,7 @@ export default function PersonalFocusModal({
                         setDayIdx(idx);
                         setViewMode('day');
                       }}
-                      className="text-xs sm:text-sm font-bold text-[#2C463F] hover:underline cursor-pointer"
+                      className="text-xs sm:text-sm font-bold text-[#2A444A] hover:underline cursor-pointer"
                     >
                       Abrir día en grande →
                     </button>
@@ -583,9 +583,9 @@ export default function PersonalFocusModal({
                       return (
                         <div
                           key={slot.key}
-                          className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] p-3.5 space-y-1.5"
+                          className="rounded-2xl bg-[#FAF7F0] border border-[#C7B7A4] p-3.5 space-y-1.5"
                         >
-                          <div className="text-xs font-extrabold uppercase tracking-wider text-[#2C463F]">
+                          <div className="text-xs font-extrabold uppercase tracking-wider text-[#2A444A]">
                             {slot.label}
                           </div>
                           <div className="font-bold text-base text-[#1F2D28]">{d[slot.key]}</div>

@@ -415,10 +415,10 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
   return (
     <div className="space-y-5 pb-28 lg:pb-10">
       {/* Top Banner + Search & Quick Add */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-4 sm:p-5 shadow-xs">
+      <div className="bento-card p-4 sm:p-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#2C463F]/10 text-[#2C463F] text-xs font-semibold mb-1">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#2A444A]/10 text-[#2A444A] text-xs font-semibold mb-1">
               <ShoppingCart className="w-3.5 h-3.5" />
               Modo Pasillo · {state.activeTripMeta.store || 'Líder Express'}
             </div>
@@ -433,7 +433,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
             <button
               type="button"
               onClick={() => setShowQuickAdd((v) => !v)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-sm font-semibold transition shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-sm font-semibold transition shadow-xs cursor-pointer"
             >
               <PackagePlus className="w-4 h-4" />
               + Nuevo producto
@@ -449,7 +449,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar en tu lista o en los 428 productos (ej. agua, salmón, pollo, cerdo, cloro, palta)..."
-            className="w-full pl-10 pr-24 py-3 rounded-xl bg-[#F7F3EB] border border-[#DDD4C3] text-[#1F2D28] placeholder:text-[#88918A] text-sm focus:outline-none focus:ring-2 focus:ring-[#2C463F]"
+            className="w-full pl-10 pr-24 py-3 rounded-xl bg-[#F1EAE0] border border-[#DDD4C3] text-[#1F2D28] placeholder:text-[#88918A] text-sm focus:outline-none focus:ring-2 focus:ring-[#2A444A]"
           />
           {searchQuery && (
             <button
@@ -472,7 +472,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
               <button
                 type="button"
                 onClick={handleOpenQuickAddWithQuery}
-                className="text-xs font-semibold text-[#2C463F] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[#2A444A] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Crear &ldquo;{searchQuery.trim()}&rdquo; con categoría y precio
@@ -486,7 +486,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                   return (
                     <div
                       key={prod.id}
-                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E6DFD1] hover:border-[#2C463F]/50 transition"
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#C7B7A4] hover:border-[#2A444A]/50 transition"
                     >
                       <div className="min-w-0">
                         <div className="text-sm font-semibold text-[#1F2D28] truncate">
@@ -495,7 +495,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                         <div className="text-xs text-[#6B766F] flex items-center gap-2">
                           <span>{prod.category}</span>
                           <span>·</span>
-                          <span className="font-semibold text-[#2C463F]">
+                          <span className="font-semibold text-[#2A444A]">
                             Ref: {formatCLP(prod.referencePrice)} / {prod.unit}
                           </span>
                         </div>
@@ -504,14 +504,14 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                         <button
                           type="button"
                           onClick={() => handleAddFromCatalog(prod, false)}
-                          className="px-2.5 py-1.5 rounded-lg border border-[#2C463F]/30 text-[#2C463F] hover:bg-[#2C463F]/10 text-xs font-semibold cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg border border-[#2A444A]/30 text-[#2A444A] hover:bg-[#2A444A]/10 text-xs font-semibold cursor-pointer"
                         >
                           + Lista
                         </button>
                         <button
                           type="button"
                           onClick={() => handleAddFromCatalog(prod, true)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#2C463F] text-white hover:bg-[#213630] text-xs font-semibold cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-[#2A444A] text-white hover:bg-[#1E3338] text-xs font-semibold cursor-pointer"
                         >
                           + Al Carro
                         </button>
@@ -528,7 +528,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                 <button
                   type="button"
                   onClick={handleOpenQuickAddWithQuery}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C69749] text-white text-xs font-semibold hover:bg-[#b3853a] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C5835A] text-white text-xs font-semibold hover:bg-[#b3853a] cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   Agregar &ldquo;{searchQuery.trim()}&rdquo; ahora
@@ -546,7 +546,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
           >
             <div className="flex items-center justify-between">
               <h3 className="font-serif font-semibold text-base text-[#1F2D28] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#C69749]" />
+                <Sparkles className="w-4 h-4 text-[#C5835A]" />
                 Agregar producto rápido (al carro y/o al catálogo)
               </h3>
               <button
@@ -629,13 +629,13 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#2C463F]">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#2A444A]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={savePermanently}
                     onChange={(e) => setSavePermanently(e.target.checked)}
-                    className="rounded accent-[#2C463F] w-4 h-4"
+                    className="rounded accent-[#2A444A] w-4 h-4"
                   />
                   Guardar definitivamente en mi catálogo
                 </label>
@@ -644,7 +644,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                     type="checkbox"
                     checked={markCheckedNow}
                     onChange={(e) => setMarkCheckedNow(e.target.checked)}
-                    className="rounded accent-[#2C463F] w-4 h-4"
+                    className="rounded accent-[#2A444A] w-4 h-4"
                   />
                   Ya lo llevo en el carro (sumar a calculadora)
                 </label>
@@ -652,7 +652,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
 
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#2C463F] hover:bg-[#213630] text-white text-sm font-semibold transition cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2A444A] hover:bg-[#1E3338] text-white text-sm font-semibold transition cursor-pointer"
               >
                 Agregar ahora
               </button>
@@ -675,7 +675,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                   onClick={() => setStatusFilter(tab.id as 'all' | 'pending' | 'checked')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                     statusFilter === tab.id
-                      ? 'bg-[#2C463F] text-white shadow-2xs'
+                      ? 'bg-[#2A444A] text-white shadow-2xs'
                       : 'text-[#5F6B64] hover:text-[#1F2D28]'
                   }`}
                 >
@@ -696,8 +696,8 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
               onClick={() => setCategoryFilter('Todas')}
               className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                 categoryFilter === 'Todas'
-                  ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                  : 'bg-white text-[#4A5750] border-[#E6DFD1] hover:border-[#2C463F]/40'
+                  ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                  : 'bg-white text-[#4A5750] border-[#C7B7A4] hover:border-[#2A444A]/40'
               }`}
             >
               Todas
@@ -712,8 +712,8 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                   onClick={() => setCategoryFilter(active ? 'Todas' : c.name)}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                     active
-                      ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                      : 'bg-white text-[#4A5750] border-[#E6DFD1] hover:border-[#2C463F]/40'
+                      ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                      : 'bg-white text-[#4A5750] border-[#C7B7A4] hover:border-[#2A444A]/40'
                   }`}
                 >
                   {meta.emoji} {c.name} ({c.count})
@@ -729,7 +729,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
         {/* Left 8 cols: Product Rows with Reference vs Real Price Side-by-Side */}
         <div className="lg:col-span-8 space-y-2.5">
           {filteredCart.length === 0 ? (
-            <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-8 text-center space-y-3">
+            <div className="bento-card p-8 text-center space-y-3">
               <p className="font-serif text-lg text-[#1F2D28]">No hay productos en esta vista</p>
               <p className="text-sm text-[#5F6B64]">
                 Usa el buscador de arriba o agrega ingredientes desde tu Plan de Comidas Saludables.
@@ -737,7 +737,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
               <button
                 type="button"
                 onClick={() => onSwitchTab('comidas')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
               >
                 Ir al Plan de Comidas
               </button>
@@ -759,8 +759,8 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                     item.checked
                       ? 'bg-[#EEF5F1] border-[#9EC5B2]'
                       : toBuy === 0
-                      ? 'bg-[#F5F2EA]/60 border-[#E6DFD1] opacity-70'
-                      : 'bg-[#FFFCF7] border-[#E6DFD1] hover:border-[#C5BBA6]'
+                      ? 'bg-[#F5F2EA]/60 border-[#C7B7A4] opacity-70'
+                      : 'bg-[#FAF6EF] border-[1.5px] border-[#9E8872] hover:border-[#C5BBA6]'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -780,8 +780,8 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                         aria-label={`Marcar ${item.name}`}
                         className={`mt-0.5 w-7 h-7 rounded-xl flex items-center justify-center border-2 shrink-0 transition cursor-pointer ${
                           item.checked
-                            ? 'bg-[#2C463F] border-[#2C463F] text-white'
-                            : 'bg-white border-[#B9B09F] hover:border-[#2C463F]'
+                            ? 'bg-[#2A444A] border-[#2A444A] text-white'
+                            : 'bg-white border-[#B9B09F] hover:border-[#2A444A]'
                         }`}
                       >
                         {item.checked && <Check className="w-4 h-4 stroke-[2.5]" />}
@@ -855,7 +855,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                               onChange={(e) =>
                                 updateCartItem(item.id, { inHomeQty: Math.max(0, parseFloat(e.target.value) || 0) })
                               }
-                              className="w-11 text-center font-semibold text-[#1F2D28] bg-[#F7F3EB] rounded px-1 py-0.5"
+                              className="w-11 text-center font-semibold text-[#1F2D28] bg-[#F1EAE0] rounded px-1 py-0.5"
                             />
                           </div>
 
@@ -863,7 +863,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                             className={`px-2 py-1 rounded-lg font-bold ${
                               toBuy === 0
                                 ? 'bg-stone-200 text-stone-600'
-                                : 'bg-[#2C463F]/10 text-[#2C463F]'
+                                : 'bg-[#2A444A]/10 text-[#2A444A]'
                             }`}
                           >
                             Comprar: {toBuy} {item.unit}
@@ -883,7 +883,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                           {item.referencePrice > 0 ? formatCLP(item.referencePrice) : 'Sin ref.'}
                           <span className="text-[11px] font-normal text-[#78837C]"> /{item.unit}</span>
                         </div>
-                        <div className="text-xs font-bold text-[#5F6B64] border-t border-[#E6DFD1] pt-1 mt-1">
+                        <div className="text-xs font-bold text-[#5F6B64] border-t border-[#C7B7A4] pt-1 mt-1">
                           Sub: {formatCLP(estLine)}
                         </div>
                       </div>
@@ -892,12 +892,12 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                       <div
                         className={`flex-1 sm:w-40 rounded-xl border px-3 py-2 flex flex-col justify-between ${
                           item.actualPrice !== null
-                            ? 'bg-white border-[#2C463F] ring-1 ring-[#2C463F]/20'
+                            ? 'bg-white border-[#2A444A] ring-1 ring-[#2A444A]/20'
                             : 'bg-white border-[#D5CCB8]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2C463F]">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#2A444A]">
                             Precio Real ($)
                           </span>
                           {lineDiff !== 0 && (
@@ -940,7 +940,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                               type="button"
                               title="Guardar este precio real como nuevo precio fijo en tu catálogo"
                               onClick={() => handleSyncSinglePriceToCatalog(item)}
-                              className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#2C463F] bg-[#2C463F]/10 hover:bg-[#2C463F] hover:text-white px-1.5 py-0.5 rounded transition cursor-pointer"
+                              className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#2A444A] bg-[#2A444A]/10 hover:bg-[#2A444A] hover:text-white px-1.5 py-0.5 rounded transition cursor-pointer"
                             >
                               <BookmarkCheck className="w-3 h-3" />
                               Fijar
@@ -974,7 +974,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                           onClick={() => updateCartItem(item.id, { savePriceToCatalog: true })}
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${
                             item.savePriceToCatalog !== false
-                              ? 'bg-[#2C463F] text-white'
+                              ? 'bg-[#2A444A] text-white'
                               : 'bg-white text-[#5F6B64] border border-[#D8CEB8]'
                           }`}
                         >
@@ -986,7 +986,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                           onClick={() => updateCartItem(item.id, { savePriceToCatalog: false })}
                           className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${
                             item.savePriceToCatalog === false
-                              ? 'bg-[#C69749] text-white'
+                              ? 'bg-[#C5835A] text-white'
                               : 'bg-white text-[#5F6B64] border border-[#D8CEB8]'
                           }`}
                         >
@@ -1004,10 +1004,10 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
 
         {/* Right 4 cols: Sticky Live Supermarket Calculator Card */}
         <div className="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
-          <div className="rounded-2xl bg-[#2C463F] text-white p-5 shadow-md space-y-4">
+          <div className="rounded-2xl bg-[#2A444A] text-white p-5 shadow-md space-y-4">
             <div className="flex items-center justify-between">
               <div className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#CBE2D8]">
-                <Calculator className="w-4 h-4 text-[#E5B96E]" />
+                <Calculator className="w-4 h-4 text-[#E3AE88]" />
                 Calculadora en Vivo
               </div>
               <span className="text-xs px-2.5 py-1 rounded-full bg-white/15 font-semibold">
@@ -1103,7 +1103,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                 type="button"
                 disabled={totals.checkedCount === 0}
                 onClick={() => setShowCheckoutModal(true)}
-                className="w-full py-3 px-4 rounded-xl bg-[#E5B96E] hover:bg-[#d9ab5c] disabled:opacity-45 text-[#1F2D28] font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#E3AE88] hover:bg-[#D49A70] disabled:opacity-45 text-[#1F2D28] font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 Finalizar y Registrar Compra ({totals.checkedCount})
@@ -1131,7 +1131,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
 
       {/* Mobile Sticky Bottom Live Calculator Bar */}
       <div className="lg:hidden fixed bottom-16 inset-x-0 z-30 px-3 pointer-events-none">
-        <div className="pointer-events-auto rounded-2xl bg-[#2C463F] text-white px-4 py-3 shadow-xl border border-white/15 flex items-center justify-between gap-3">
+        <div className="pointer-events-auto rounded-2xl bg-[#2A444A] text-white px-4 py-3 shadow-xl border border-white/15 flex items-center justify-between gap-3">
           <div>
             <div className="text-[10px] uppercase tracking-wider text-[#CBE2D8] font-semibold">
               En Carro ({totals.checkedCount}/{totals.activeBuyCount}) · Lista {formatCLP(totals.projectedRealAll)}
@@ -1144,7 +1144,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
             type="button"
             disabled={totals.checkedCount === 0}
             onClick={() => setShowCheckoutModal(true)}
-            className="px-3.5 py-2 rounded-xl bg-[#E5B96E] disabled:opacity-40 text-[#1F2D28] text-xs font-bold shrink-0 cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#E3AE88] disabled:opacity-40 text-[#1F2D28] text-xs font-bold shrink-0 cursor-pointer"
           >
             Guardar Compra
           </button>
@@ -1156,14 +1156,14 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleFinishPurchase}
-            className="w-full max-w-md rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md bento-card p-6 shadow-2xl space-y-4"
           >
             <h3 className="font-serif text-2xl font-bold text-[#1F2D28]">
               Guardar Compra en Historial
             </h3>
             <p className="text-sm text-[#5F6B64]">
               Se registrarán los <strong>{totals.checkedCount} productos</strong> marcados en el carro por un total real de{' '}
-              <strong className="text-[#2C463F]">{formatCLP(totals.inCartReal)}</strong> y se actualizarán los precios definitivos en tu catálogo.
+              <strong className="text-[#2A444A]">{formatCLP(totals.inCartReal)}</strong> y se actualizarán los precios definitivos en tu catálogo.
             </p>
 
             <div className="space-y-3">
@@ -1173,7 +1173,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                   type="text"
                   value={storeName}
                   onChange={(e) => setStoreName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F7F3EB] border border-[#D8CEB8] text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F1EAE0] border border-[#D8CEB8] text-sm"
                 />
               </div>
               <div>
@@ -1181,7 +1181,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                 <select
                   value={buyer}
                   onChange={(e) => setBuyer(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F7F3EB] border border-[#D8CEB8] text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F1EAE0] border border-[#D8CEB8] text-sm"
                 >
                   <option value="Fabián & Liz">Fabián & Liz</option>
                   <option value="Fabián">Fabián</option>
@@ -1194,15 +1194,15 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
                   type="text"
                   value={tripNotes}
                   onChange={(e) => setTripNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F7F3EB] border border-[#D8CEB8] text-sm"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F1EAE0] border border-[#D8CEB8] text-sm"
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs font-medium text-[#2C463F] pt-1 cursor-pointer">
+              <label className="flex items-center gap-2 text-xs font-medium text-[#2A444A] pt-1 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={keepUnchecked}
                   onChange={(e) => setKeepUnchecked(e.target.checked)}
-                  className="rounded accent-[#2C463F] w-4 h-4"
+                  className="rounded accent-[#2A444A] w-4 h-4"
                 />
                 Mantener los productos NO marcados como pendientes para la próxima ida
               </label>
@@ -1218,7 +1218,7 @@ export default function ShoppingCalculatorView({ state, onUpdateState, onSwitchT
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
               >
                 Confirmar y Guardar
               </button>

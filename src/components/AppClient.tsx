@@ -2,24 +2,23 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Home,
   ShoppingCart,
   Utensils,
   Tags,
-  LayoutDashboard,
+  Wallet,
   CloudCheck,
   RefreshCw,
   AlertCircle,
   Maximize2,
 } from 'lucide-react';
 import { AppState } from '@/types/app';
+import BentoHubDashboard, { NavTabKey } from '@/components/BentoHubDashboard';
 import ShoppingCalculatorView from '@/components/ShoppingCalculatorView';
 import MealPlannerView from '@/components/MealPlannerView';
 import CatalogView from '@/components/CatalogView';
 import DashboardHistoryView from '@/components/DashboardHistoryView';
 import PersonalFocusModal, { PersonKey } from '@/components/PersonalFocusModal';
-import { formatCLP } from '@/lib/format';
-
-type TabKey = 'super' | 'comidas' | 'catalogo' | 'dashboard';
 
 interface Props {
   initialState: AppState;
@@ -30,7 +29,7 @@ const LOCAL_BACKUP_KEY = 'lider_plan_hogar_backup_v1';
 
 export default function AppClient({ initialState, initialStorageMode }: Props) {
   const [state, setState] = useState<AppState>(initialState);
-  const [activeTab, setActiveTab] = useState<TabKey>('comidas');
+  const [activeTab, setActiveTab] = useState<NavTabKey>('hub');
   const [focusPerson, setFocusPerson] = useState<PersonKey | null>(null);
   const [syncStatus, setSyncStatus] = useState<'saved' | 'saving' | 'error'>('saved');
   const [storageMode, setStorageMode] = useState(initialStorageMode);
@@ -99,184 +98,202 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
 
   const inCartCount = state.activeCart.filter((i) => i.checked).length;
   const totalItems = state.activeCart.length;
-  const quickCartTotal = state.activeCart.reduce((acc, item) => {
-    if (!item.checked) return acc;
-    const qty = Math.max(0, item.plannedQty - item.inHomeQty);
-    const unit = item.actualPrice !== null ? item.actualPrice : item.referencePrice || 0;
-    return acc + Math.round(qty * unit);
-  }, 0);
 
-  const navItems: { id: TabKey; label: string; shortLabel: string; icon: React.ReactNode; badge?: string }[] = [
+  const navItems: {
+    id: NavTabKey;
+    label: string;
+    shortLabel: string;
+    icon: React.ReactNode;
+    badge?: string;
+  }[] = [
+    {
+      id: 'hub',
+      label: 'Dashboard',
+      shortLabel: 'Inicio',
+      icon: <Home className="w-3.5 h-3.5" />,
+    },
     {
       id: 'comidas',
       label: 'Plan Saludable',
       shortLabel: 'Comidas',
-      icon: <Utensils className="w-4 h-4" />,
+      icon: <Utensils className="w-3.5 h-3.5" />,
     },
     {
       id: 'super',
-      label: 'Súper & Calculadora',
+      label: 'Súper & Calc',
       shortLabel: 'Súper',
-      icon: <ShoppingCart className="w-4 h-4" />,
+      icon: <ShoppingCart className="w-3.5 h-3.5" />,
       badge: `${inCartCount}/${totalItems}`,
     },
     {
       id: 'catalogo',
-      label: 'Catálogo y Precios',
+      label: 'Catálogo Precios',
       shortLabel: 'Catálogo',
-      icon: <Tags className="w-4 h-4" />,
-      badge: String(state.catalog.length),
+      icon: <Tags className="w-3.5 h-3.5" />,
     },
     {
       id: 'dashboard',
-      label: 'Resumen & Boletas',
-      shortLabel: 'Historial',
-      icon: <LayoutDashboard className="w-4 h-4" />,
+      label: 'Finanzas & Boletas',
+      shortLabel: 'Finanzas',
+      icon: <Wallet className="w-3.5 h-3.5" />,
     },
   ];
 
+  const handleLegacySwitch = (tab: 'super' | 'comidas' | 'catalogo' | 'dashboard') => {
+    setActiveTab(tab);
+  };
+
   return (
-    <div className="min-h-screen bg-[#F7F3EB] text-[#1F2D28] flex flex-col lg:flex-row">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 xl:w-72 shrink-0 bg-[#263D36] text-[#F5F1E8] flex-col justify-between p-5 sticky top-0 h-screen">
-        <div className="space-y-5">
-          {/* Brand */}
-          <div className="border-b border-white/15 pb-4">
-            <div className="text-[11px] uppercase tracking-widest text-[#E5B96E] font-bold">
-              Hogar {state.householdName}
+    <div className="min-h-screen bg-[#F1EAE0] text-[#1E282A] flex flex-col lg:flex-row">
+      {/* Desktop Floating Rounded Dark-Teal Pill Sidebar (Exact match to reference image!) */}
+      <div className="hidden lg:block lg:w-64 xl:w-68 shrink-0 p-3.5 sticky top-0 h-screen">
+        <aside className="h-full w-full rounded-[28px] bg-[#2A444A] text-[#F4EFE6] border border-[#1E3237] shadow-lg flex flex-col justify-between overflow-hidden relative">
+          {/* Top Navigation Section */}
+          <div className="p-4 space-y-4 z-10">
+            <div className="px-2 pt-1 pb-2 border-b border-white/12 flex items-center justify-between">
+              <div>
+                <div className="text-[10px] uppercase tracking-widest text-[#E3AE88] font-bold">
+                  All-In-One Hogar
+                </div>
+                <div className="font-serif text-lg font-bold text-white leading-tight">
+                  {state.householdName}
+                </div>
+              </div>
+              <div title={`Estado: ${storageMode}`}>
+                {syncStatus === 'saving' && (
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#E3AE88]" />
+                )}
+                {syncStatus === 'saved' && <CloudCheck className="w-4 h-4 text-[#A9D8B8]" />}
+                {syncStatus === 'error' && <AlertCircle className="w-4 h-4 text-amber-300" />}
+              </div>
             </div>
-            <div className="font-serif text-2xl font-bold tracking-tight text-white mt-0.5">
-              Líder &amp; Plan Sano
-            </div>
-            <p className="text-xs text-[#BDD2C9] mt-1">
-              Compras inteligentes, precios reales y alimentación saludable
-            </p>
-          </div>
 
-          {/* Quick Big-View Launchers on Web Sidebar */}
-          <div className="space-y-1.5">
-            <div className="text-[10px] uppercase tracking-wider text-[#BDD2C9] font-bold px-1">
-              Ver Plan Individual en Grande
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setFocusPerson('liz')}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#FDF4F6] text-[#5D3340] hover:bg-white font-bold text-xs shadow-xs cursor-pointer"
-              >
-                🌸 Lo de Liz
-              </button>
-              <button
-                type="button"
-                onClick={() => setFocusPerson('fabian')}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#E5B96E] text-[#1F2D28] hover:bg-[#efd098] font-bold text-xs shadow-xs cursor-pointer"
-              >
-                💪 Lo Mío
-              </button>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <nav className="space-y-1.5">
-            {navItems.map((item) => {
-              const active = activeTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition cursor-pointer ${
-                    active
-                      ? 'bg-[#F7F3EB] text-[#1F2D28] shadow-sm'
-                      : 'text-[#D7E5DF] hover:bg-white/10'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    {item.icon}
-                    {item.label}
-                  </span>
-                  {item.badge && (
-                    <span
-                      className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${
-                        active ? 'bg-[#2C463F] text-white' : 'bg-white/15 text-[#E5ECE9]'
-                      }`}
-                    >
-                      {item.badge}
+            <nav className="space-y-1.5">
+              {navItems.map((item) => {
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-xs xl:text-sm font-semibold transition cursor-pointer ${
+                      active
+                        ? 'bg-[#48666D] text-white border border-[#7C9BA1] shadow-xs'
+                        : 'text-[#DCE7E9] hover:bg-white/8 border border-transparent'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-lg bg-[#E3AE88] text-[#1E282A] flex items-center justify-center shrink-0 shadow-2xs">
+                        {item.icon}
+                      </span>
+                      <span>{item.label}</span>
                     </span>
-                  )}
+                    {item.badge && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/25 text-[#F4EFE6] font-bold">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Quick Individual Fullscreen Buttons inside Sidebar */}
+            <div className="pt-1 space-y-1.5">
+              <div className="px-2 text-[10px] uppercase tracking-wider text-[#B8CDD1] font-bold">
+                Vista Grande Individual
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setFocusPerson('liz')}
+                  className="py-2 px-2 rounded-xl bg-[#EFE3EA] text-[#4A2533] hover:bg-white text-xs font-extrabold shadow-2xs cursor-pointer"
+                >
+                  🌸 Lo de Liz
                 </button>
-              );
-            })}
-          </nav>
-
-          {/* Mini Live Cart Summary inside Sidebar */}
-          <div className="rounded-2xl bg-white/8 border border-white/12 p-4 space-y-2">
-            <div className="text-[11px] uppercase tracking-wider text-[#E5B96E] font-bold">
-              Carro Actual Líder Express
-            </div>
-            <div className="font-serif text-2xl font-bold text-white">
-              {formatCLP(quickCartTotal)}
-            </div>
-            <div className="text-xs text-[#BDD2C9]">
-              {inCartCount} productos marcados en el carro de {totalItems} en lista
+                <button
+                  type="button"
+                  onClick={() => setFocusPerson('fabian')}
+                  className="py-2 px-2 rounded-xl bg-[#F3DFC8] text-[#1E282A] hover:bg-white text-xs font-extrabold shadow-2xs cursor-pointer"
+                >
+                  💪 Lo Mío
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Cloud Sync Footer */}
-        <div className="border-t border-white/15 pt-4 text-xs text-[#BDD2C9] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            {syncStatus === 'saving' && (
-              <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#E5B96E]" />
-                <span>Guardando cambios...</span>
-              </>
-            )}
-            {syncStatus === 'saved' && (
-              <>
-                <CloudCheck className="w-4 h-4 text-emerald-300" />
-                <span>
-                  Sincronizado ({storageMode === 'vercel-blob' ? 'Nube Vercel' : 'Local'})
-                </span>
-              </>
-            )}
-            {syncStatus === 'error' && (
-              <>
-                <AlertCircle className="w-4 h-4 text-amber-300" />
-                <span>Respaldo en dispositivo</span>
-              </>
-            )}
+          {/* Quote + Bottom Mountain Summit Trail Illustration (Exact homage to left sidebar in reference!) */}
+          <div className="relative pt-2">
+            <div className="px-5 pb-32 z-10 relative">
+              <div className="font-serif text-3xl leading-none text-[#DFA682] select-none">“</div>
+              <p className="text-xs leading-relaxed text-[#E4ECEE] font-medium -mt-2">
+                Disciplina hoy,
+                <br />
+                salud y éxito
+                <br />
+                mañana.
+              </p>
+            </div>
+
+            {/* Layered Mountain Peak & Winding Golden Trail SVG */}
+            <svg
+              viewBox="0 0 240 165"
+              className="w-full h-36 absolute bottom-0 left-0 right-0 pointer-events-none"
+              preserveAspectRatio="none"
+            >
+              {/* Distant sky glow */}
+              <circle cx="120" cy="48" r="38" fill="#F2DEC4" opacity="0.16" />
+              {/* Flag at summit */}
+              <line x1="120" y1="16" x2="120" y2="38" stroke="#F4EFE6" strokeWidth="2" />
+              <polygon points="121,17 140,23 121,29" fill="#D97F57" />
+              {/* Main Mountain Peak */}
+              <polygon points="20,165 120,35 220,165" fill="#466870" />
+              <polygon points="120,35 152,78 132,82 120,66 106,80 94,70" fill="#F3ECE1" opacity="0.9" />
+              <polygon points="120,35 220,165 142,165" fill="#35535A" />
+              {/* Side Hills */}
+              <polygon points="-15,165 55,95 125,165" fill="#21383D" opacity="0.85" />
+              <polygon points="135,165 198,98 255,165" fill="#1D3237" opacity="0.9" />
+              {/* Winding Golden Trail to the Summit */}
+              <path
+                d="M 120 38 C 128 56, 102 68, 118 86 C 136 104, 92 118, 122 138 C 142 150, 112 158, 98 165 L 138 165 C 146 154, 158 144, 134 130 C 110 115, 146 102, 127 82 C 112 66, 134 54, 123 38 Z"
+                fill="#E3B386"
+              />
+              {/* Dark Pine Silhouettes at bottom */}
+              <polygon points="14,165 24,132 34,165" fill="#15262A" />
+              <polygon points="30,165 39,140 48,165" fill="#182C30" />
+              <polygon points="196,165 207,130 218,165" fill="#15262A" />
+              <polygon points="214,165 224,138 234,165" fill="#182C30" />
+            </svg>
           </div>
-        </div>
-      </aside>
+        </aside>
+      </div>
 
       {/* Mobile Top Header (Safe-area aware for iOS & Android + 1-Tap Liz / Fabián Big Buttons) */}
-      <header className="lg:hidden sticky top-0 z-30 bg-[#263D36] text-white px-3.5 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between gap-2 shadow-sm">
+      <header className="lg:hidden sticky top-0 z-30 bg-[#2A444A] text-white px-3.5 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2.5 flex items-center justify-between gap-2 shadow-sm border-b border-[#1E3237]">
         <div className="min-w-0">
           <div className="font-serif text-base sm:text-lg font-bold leading-tight truncate">
-            Líder &amp; Plan Sano
+            Hogar {state.householdName}
           </div>
           <div className="text-[10px] text-[#BDD2C9] flex items-center gap-1">
             {syncStatus === 'saving' ? (
               <>
-                <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#E5B96E]" />
+                <RefreshCw className="w-2.5 h-2.5 animate-spin text-[#E3AE88]" />
                 <span>Guardando...</span>
               </>
             ) : (
               <>
-                <CloudCheck className="w-3 h-3 text-emerald-300" />
+                <CloudCheck className="w-3 h-3 text-[#A9D8B8]" />
                 <span>Sincronizado</span>
               </>
             )}
           </div>
         </div>
 
-        {/* Quick 1-Tap Personal Big View Buttons on Mobile (Android & iOS) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setFocusPerson('liz')}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FDF4F6] text-[#5D3340] text-xs font-extrabold shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EFE3EA] text-[#4A2533] text-xs font-extrabold shadow-xs cursor-pointer"
           >
             <Maximize2 className="w-3 h-3" />
             🌸 Liz
@@ -284,7 +301,7 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
           <button
             type="button"
             onClick={() => setFocusPerson('fabian')}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#E5B96E] text-[#1F2D28] text-xs font-extrabold shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F3DFC8] text-[#1E282A] text-xs font-extrabold shadow-xs cursor-pointer"
           >
             <Maximize2 className="w-3 h-3" />
             💪 Mío
@@ -293,19 +310,27 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 px-3.5 sm:px-6 lg:px-8 py-5 max-w-7xl mx-auto w-full">
+      <main className="flex-1 min-w-0 px-3.5 sm:px-5 lg:px-6 py-4 max-w-7xl mx-auto w-full">
+        {activeTab === 'hub' && (
+          <BentoHubDashboard
+            state={state}
+            onUpdateState={handleUpdateState}
+            onNavigate={setActiveTab}
+            onOpenFocusPerson={(who) => setFocusPerson(who)}
+          />
+        )}
         {activeTab === 'super' && (
           <ShoppingCalculatorView
             state={state}
             onUpdateState={handleUpdateState}
-            onSwitchTab={setActiveTab}
+            onSwitchTab={handleLegacySwitch}
           />
         )}
         {activeTab === 'comidas' && (
           <MealPlannerView
             state={state}
             onUpdateState={handleUpdateState}
-            onSwitchTab={setActiveTab}
+            onSwitchTab={handleLegacySwitch}
             onOpenFocusPerson={(who) => setFocusPerson(who)}
           />
         )}
@@ -317,8 +342,8 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
         )}
       </main>
 
-      {/* Mobile Bottom Navigation Bar (iOS Home-Indicator Safe Area aware) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFCF7] border-t border-[#DDD4C3] grid grid-cols-4 px-1 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] shadow-lg">
+      {/* Mobile Bottom Navigation Bar (5 Tabs with Warm Bento Colors) */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF6EF] border-t-[1.5px] border-[#9E8872] grid grid-cols-5 px-1 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] shadow-lg">
         {navItems.map((item) => {
           const active = activeTab === item.id;
           return (
@@ -326,8 +351,8 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl text-[11px] font-semibold transition cursor-pointer ${
-                active ? 'text-[#2C463F] bg-[#2C463F]/10' : 'text-[#6E7871]'
+              className={`flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold transition cursor-pointer ${
+                active ? 'text-white bg-[#2A444A]' : 'text-[#5A6568]'
               }`}
             >
               {item.icon}
@@ -337,7 +362,7 @@ export default function AppClient({ initialState, initialStorageMode }: Props) {
         })}
       </nav>
 
-      {/* Full-Screen Big View Modal for Liz or Fabián (Web, Android, iOS) */}
+      {/* Full-Screen Big View Modal for Liz or Fabián */}
       {focusPerson && (
         <PersonalFocusModal
           person={focusPerson}

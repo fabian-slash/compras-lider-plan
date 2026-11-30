@@ -118,10 +118,10 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
   return (
     <div className="space-y-6 pb-24 lg:pb-10">
       {/* Top Hero Cards (Inspired by Financial Template 1.0) */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-5">
+      <div className="bento-card p-5 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#C69749]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C5835A]">
               Control Financiero & Supermercado · {state.householdName}
             </span>
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1F2D28]">
@@ -131,7 +131,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
           <button
             type="button"
             onClick={() => setShowManualPurchase((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Registrar boleta manual
@@ -185,7 +185,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             </div>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-xl bg-[#2C463F] text-white text-sm font-semibold cursor-pointer"
+              className="py-2.5 px-4 rounded-xl bg-[#2A444A] text-white text-sm font-semibold cursor-pointer"
             >
               Guardar boleta
             </button>
@@ -194,7 +194,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
 
         {/* 4 Summary Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] p-4">
+          <div className="rounded-2xl bg-[#FAF7F0] border border-[#C7B7A4] p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-[#6E7871]">
               <span>PRESUPUESTO MENSUAL</span>
               <button
@@ -203,7 +203,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                   setBudgetInput(String(state.monthlyBudget));
                   setEditingBudget((v) => !v);
                 }}
-                className="text-[#2C463F] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-[#2A444A] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <Edit3 className="w-3 h-3" /> Editar
               </button>
@@ -214,11 +214,11 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                   type="number"
                   value={budgetInput}
                   onChange={(e) => setBudgetInput(e.target.value)}
-                  className="w-full px-2.5 py-1 rounded-lg bg-white border border-[#2C463F] text-sm font-bold"
+                  className="w-full px-2.5 py-1 rounded-lg bg-white border border-[#2A444A] text-sm font-bold"
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-1 rounded-lg bg-[#2C463F] text-white text-xs font-semibold"
+                  className="px-2.5 py-1 rounded-lg bg-[#2A444A] text-white text-xs font-semibold"
                 >
                   OK
                 </button>
@@ -231,12 +231,12 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             <p className="text-xs text-[#6E7871] mt-1">Meta mensual definida para ambos</p>
           </div>
 
-          <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] p-4">
+          <div className="rounded-2xl bg-[#FAF7F0] border border-[#C7B7A4] p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-[#6E7871]">
               <span>COMPRAS REGISTRADAS ESTE MES</span>
-              <Wallet className="w-4 h-4 text-[#2C463F]" />
+              <Wallet className="w-4 h-4 text-[#2A444A]" />
             </div>
-            <div className="font-serif text-3xl font-bold text-[#2C463F] mt-1">
+            <div className="font-serif text-3xl font-bold text-[#2A444A] mt-1">
               {formatCLP(historyStats.spentThisMonth)}
             </div>
             <p className="text-xs text-[#6E7871] mt-1">
@@ -247,10 +247,10 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] p-4">
+          <div className="rounded-2xl bg-[#FAF7F0] border border-[#C7B7A4] p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-[#6E7871]">
               <span>TU LISTA ACTIVA ACTUAL</span>
-              <TrendingUp className="w-4 h-4 text-[#C69749]" />
+              <TrendingUp className="w-4 h-4 text-[#C5835A]" />
             </div>
             <div className="font-serif text-3xl font-bold text-[#1F2D28] mt-1">
               {formatCLP(categoryBreakdown.grandTotal)}
@@ -260,10 +260,10 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#FAF7F0] border border-[#E6DFD1] p-4">
+          <div className="rounded-2xl bg-[#FAF7F0] border border-[#C7B7A4] p-4">
             <div className="flex items-center justify-between text-xs font-semibold text-[#6E7871]">
               <span>TICKET PROMEDIO BOLETAS</span>
-              <Calendar className="w-4 h-4 text-[#2C463F]" />
+              <Calendar className="w-4 h-4 text-[#2A444A]" />
             </div>
             <div className="font-serif text-3xl font-bold text-[#1F2D28] mt-1">
               {formatCLP(historyStats.avgTicket)}
@@ -277,7 +277,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
 
       {/* Middle Bento Row: Category Breakdown + Weekly Habit Adherence */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-7 bento-card p-5 shadow-xs space-y-4">
           <h2 className="font-serif text-xl font-semibold text-[#1F2D28]">
             Distribución por Categorías (Lista Actual)
           </h2>
@@ -293,14 +293,14 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                       <span className="font-semibold text-[#1F2D28]">
                         {meta.emoji} {row.category}
                       </span>
-                      <span className="font-bold text-[#2C463F]">
+                      <span className="font-bold text-[#2A444A]">
                         {formatCLP(row.total)}{' '}
                         <span className="text-[#78837C] font-normal">({row.pct}%)</span>
                       </span>
                     </div>
                     <div className="w-full h-2.5 rounded-full bg-[#EFEAE0] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#2C463F]"
+                        className="h-full rounded-full bg-[#2A444A]"
                         style={{ width: `${Math.max(3, row.pct)}%` }}
                       />
                     </div>
@@ -311,7 +311,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+        <div className="lg:col-span-5 bento-card p-5 shadow-xs space-y-4">
           <h2 className="font-serif text-xl font-semibold text-[#1F2D28]">
             Seguimiento Hábito Saludable Semanal
           </h2>
@@ -333,8 +333,8 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                 }
                 className={`rounded-xl py-3 px-1 flex flex-col items-center gap-1.5 border transition cursor-pointer ${
                   d.completed
-                    ? 'bg-[#2C463F] text-white border-[#2C463F]'
-                    : 'bg-[#FAF7F0] text-[#4A5750] border-[#E6DFD1] hover:border-[#2C463F]'
+                    ? 'bg-[#2A444A] text-white border-[#2A444A]'
+                    : 'bg-[#FAF7F0] text-[#4A5750] border-[#C7B7A4] hover:border-[#2A444A]'
                 }`}
               >
                 <span className="text-[11px] font-bold">{d.day.slice(0, 3)}</span>
@@ -343,7 +343,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             ))}
           </div>
           <div className="rounded-xl bg-[#F4EFE4] p-3.5 text-xs text-[#3C4A43] space-y-1">
-            <div className="font-bold text-[#2C463F]">Progreso de esta semana</div>
+            <div className="font-bold text-[#2A444A]">Progreso de esta semana</div>
             <div>
               {state.weeklyPlan.filter((d) => d.completed).length} de 7 días completados (
               {Math.round((state.weeklyPlan.filter((d) => d.completed).length / 7) * 100)}%).
@@ -353,11 +353,11 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
       </div>
 
       {/* Purchase History Table / Accordion */}
-      <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] p-5 shadow-xs space-y-4">
+      <div className="bento-card p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-serif text-xl font-semibold text-[#1F2D28] flex items-center gap-2">
-              <Receipt className="w-5 h-5 text-[#2C463F]" />
+              <Receipt className="w-5 h-5 text-[#2A444A]" />
               Registro de Compras Realizadas ({state.purchaseHistory.length})
             </h2>
             <p className="text-xs text-[#5F6B64]">
@@ -374,7 +374,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
             return (
               <div
                 key={rec.id}
-                className="rounded-xl border border-[#E6DFD1] bg-[#FAF7F0] overflow-hidden"
+                className="rounded-xl border border-[#C7B7A4] bg-[#FAF7F0] overflow-hidden"
               >
                 <button
                   type="button"
@@ -382,7 +382,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                   className="w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-[#F3EEE3] transition cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="px-2.5 py-1 rounded-lg bg-[#2C463F] text-white text-xs font-bold">
+                    <div className="px-2.5 py-1 rounded-lg bg-[#2A444A] text-white text-xs font-bold">
                       {rec.date}
                     </div>
                     <div>
@@ -417,7 +417,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                 </button>
 
                 {isOpen && rec.items && rec.items.length > 0 && (
-                  <div className="bg-white border-t border-[#E6DFD1] px-4 py-3">
+                  <div className="bg-white border-t border-[#C7B7A4] px-4 py-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                       {rec.items.map((line, i) => (
                         <div
@@ -427,7 +427,7 @@ export default function DashboardHistoryView({ state, onUpdateState }: Props) {
                           <span className="font-medium text-[#1F2D28] truncate pr-2">
                             {line.qty}× {line.name}
                           </span>
-                          <span className="font-bold text-[#2C463F] shrink-0">
+                          <span className="font-bold text-[#2A444A] shrink-0">
                             {formatCLP(line.total)}
                           </span>
                         </div>

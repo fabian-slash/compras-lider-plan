@@ -13,12 +13,12 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F7F3EB] flex items-center justify-center p-6">
-          <div className="rounded-2xl bg-[#FFFCF7] border border-[#E6DFD1] px-6 py-5 shadow-xs text-center space-y-2">
-            <div className="font-serif text-xl font-bold text-[#2C463F]">
-              Líder &amp; Plan Sano
+        <div className="min-h-screen bg-[#F1EAE0] flex items-center justify-center p-6">
+          <div className="bento-card px-7 py-6 text-center space-y-2">
+            <div className="font-serif text-xl font-bold text-[#2A444A]">
+              Hogar Liz &amp; Fabián
             </div>
-            <p className="text-xs text-[#5F6B64]">Cargando tu lista de compras y catálogo...</p>
+            <p className="text-xs text-[#5A6568]">Cargando tu panel todo-en-uno...</p>
           </div>
         </div>
       }

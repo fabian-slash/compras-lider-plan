@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f3eb;
-  --foreground: #1f2d28;
+  --background: #f1eae0;
+  --foreground: #1e282a;
+  --card-bg: #faf6ef;
+  --card-border: #9e8872;
+  --sidebar-teal: #2a444a;
+  --accent-copper: #dfa682;
 }
 
 @theme inline {
@@ -16,6 +20,46 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+}
+
+/* Signature Bento Card style matching reference template */
+.bento-card {
+  background-color: #faf6ef;
+  border: 1.5px solid #9e8872;
+  border-radius: 20px;
+  box-shadow:
+    0 2px 0 rgba(158, 136, 114, 0.18),
+    0 6px 18px rgba(58, 44, 30, 0.05);
+}
+
+.bento-subcard {
+  background-color: #f4eee3;
+  border: 1px solid #cbbba8;
+  border-radius: 14px;
+}
+
+.bento-title {
+  font-family: var(--font-condensed), var(--font-sans-ui), sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #1e282a;
+}
+
+.font-hand {
+  font-family: var(--font-handwriting), cursive;
+}
+
+/* Signature Teal-to-Peach Progress Bar from reference image */
+.bento-progress-track {
+  background-color: #e4dcd0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.bento-progress-fill {
+  background: linear-gradient(90deg, #2a444a 0%, #4f7075 48%, #dfa682 100%);
+  border-radius: 9999px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
